@@ -10,6 +10,7 @@
               "config": {
                 "label": "Egg",
                 "options": [
+                  "countin",
                   "konami",
                   "mrs",
                   "beer",
@@ -27,6 +28,7 @@
                   "pick",
                   "cookies",
                   "cookiejar",
+                  "print",
                   "lost",
                   "bottom"
                 ]
