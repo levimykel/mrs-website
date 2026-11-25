@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useState, useSyncExternalStore, type Dispatch, type SetStateAction } from "react";
+import { createPortal } from "react-dom";
 import { eggMessages, findEgg, registerEggText, sayEgg, toast, TOAST_EVENT, type EggText } from "./eggs";
 import {
   playBassDrop,
@@ -10,23 +11,11 @@ import {
   playFeedbackScreech,
   playPowerChord,
   playYeaaap,
-  randomPitch,
 } from "./sounds";
 
-const KONAMI = [
-  "ArrowUp",
-  "ArrowUp",
-  "ArrowDown",
-  "ArrowDown",
-  "ArrowLeft",
-  "ArrowRight",
-  "ArrowLeft",
-  "ArrowRight",
-  "b",
-  "a",
-];
-
-const IDLE_MS = 30_000;
+const DRUNK_PINTS = 4;
+const DRUNK_MS = 45_000;
+const DRUNK_EVENT = "mrs:drunk";
 
 const DEFAULT_AWAY_TITLES = [
   "come back, the amp is getting cold",
@@ -64,12 +53,13 @@ export function ChaosLayer({
     moshMessage = labels.moshMessage;
   }, [labels.moshMessage]);
   useToasts(setToasts);
-  useSecretWords();
-  useDrunkIdle(setDrunk);
+  useCountIn();
+  useDrunkAfterPints(setDrunk);
   useAwayTitle(awayTitles.length > 0 ? awayTitles : DEFAULT_AWAY_TITLES);
   useScrollTilt();
   useBubbleTrail();
   useBottomOfTheBarrel();
+  usePrintSetlist();
 
   useEffect(() => {
     document.documentElement.classList.toggle("drunk", drunk && !sober);
@@ -79,8 +69,11 @@ export function ChaosLayer({
     document.documentElement.classList.toggle("sober", sober);
   }, [sober]);
 
+  const setlist = eggs.find((egg) => egg.egg === "print")?.messages ?? [];
+
   return (
     <>
+      {setlist.length > 0 ? <PrintSetlist lines={setlist} /> : null}
       <div className="toast-stack" aria-live="polite">
         {toasts.map((t) => (
           <div key={t.id} className="toast">
@@ -123,53 +116,27 @@ function useToasts(setToasts: Dispatch<SetStateAction<Toast[]>>) {
   }, [setToasts]);
 }
 
-function useSecretWords() {
-  const buffer = useRef("");
-  const konamiIndex = useRef(0);
-
+function useCountIn() {
   useEffect(() => {
+    let key = "";
+    let taps: number[] = [];
     const onKey = (event: KeyboardEvent) => {
+      if (event.repeat) return;
       const target = event.target;
       if (target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable]")) return;
-
-      const expected = KONAMI[konamiIndex.current];
-      konamiIndex.current = event.key === expected ? konamiIndex.current + 1 : event.key === KONAMI[0] ? 1 : 0;
-      if (konamiIndex.current === KONAMI.length) {
-        konamiIndex.current = 0;
-        gravityFails();
-        return;
+      if (event.key !== key) {
+        key = event.key;
+        taps = [];
       }
-
-      if (event.key.length !== 1) return;
-      buffer.current = (buffer.current + event.key.toLowerCase()).slice(-16);
-      const typed = buffer.current;
-
-      if (typed.endsWith("mrs")) {
-        feedback();
-      } else if (typed.endsWith("beer")) {
-        beerRain();
-        findEgg("beer");
-      } else if (typed.endsWith("mosh")) {
-        moshPit();
-      } else if (typed.endsWith("martin")) {
-        bassDrop();
-      } else if (typed.endsWith("vincent")) {
-        drumFill();
-      } else if (typed.endsWith("toerack") || typed.endsWith("toe rack")) {
-        toeRack();
-      } else if (typed.endsWith("slop")) {
-        toggleSlop();
-      } else if (typed.endsWith("desert")) {
-        desertRockRegion();
-      } else if (typed.endsWith("fresco") || typed.endsWith("frais")) {
-        frescoYBueno();
-      } else if (typed.endsWith("falling")) {
-        falling();
-      } else if (typed.endsWith("cookie")) {
-        cookieJar();
-      } else if (typed.endsWith("yeap")) {
-        for (let i = 0; i < 5; i++) window.setTimeout(() => playYeaaap({ pitch: randomPitch() }), i * 160);
-      }
+      taps = [...taps, performance.now()].slice(-4);
+      if (taps.length < 4) return;
+      const gaps = taps.slice(1).map((t, i) => t - taps[i]);
+      const shortest = Math.min(...gaps);
+      const longest = Math.max(...gaps);
+      if (shortest < 250 || longest > 800 || longest / shortest > 1.25) return;
+      taps = [];
+      const beat = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+      window.setTimeout(gravityFails, beat);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -302,8 +269,8 @@ export function gravityFails() {
   if (root.classList.contains("moshing")) return;
   root.classList.add("moshing");
   playPowerChord();
-  findEgg("konami");
-  sayEgg("konami");
+  findEgg("countin");
+  sayEgg("countin");
 
   const elements = Array.from(
     document.querySelectorAll<HTMLElement>(
@@ -509,28 +476,29 @@ export function shout(name?: string) {
   window.dispatchEvent(new CustomEvent(SHOUT_EVENT, { detail: name }));
 }
 
-export function beerRain() {
-  playBurp();
-  for (let i = 0; i < 60; i++) {
-    const drop = document.createElement("span");
-    drop.className = "beer-drop";
-    drop.textContent = Math.random() > 0.1 ? "🍺" : "🍻";
-    drop.style.left = `${Math.random() * 100}vw`;
-    drop.style.fontSize = `${1 + Math.random() * 2.5}rem`;
-    document.body.appendChild(drop);
-    const spin = (Math.random() - 0.5) * 1440;
-    drop
-      .animate([{ transform: "translateY(0)" }, { transform: `translateY(110vh) rotate(${spin}deg)` }], {
-        duration: 2200 + Math.random() * 1600,
-        delay: Math.random() * 1500,
-        easing: "cubic-bezier(.4,0,1,1)",
-        fill: "both",
-      })
-      .finished.then(
-        () => drop.remove(),
-        () => drop.remove(),
-      );
-  }
+let pints = 0;
+
+export function pourPint() {
+  const beer = document.createElement("div");
+  beer.className = "pint-pour";
+  document.body.appendChild(beer);
+  const pour = beer.animate(
+    [
+      { transform: "translateY(100%)" },
+      { transform: "translateY(30%)", offset: 0.4 },
+      { transform: "translateY(32%)", offset: 0.7 },
+      { transform: "translateY(100%)" },
+    ],
+    { duration: 4200, easing: "ease-in-out" },
+  );
+  const done = () => beer.remove();
+  pour.finished.then(() => {
+    done();
+    playBurp();
+  }, done);
+  findEgg("beer");
+  pints += 1;
+  if (pints === DRUNK_PINTS) window.dispatchEvent(new Event(DRUNK_EVENT));
 }
 
 export function bassDrop() {
@@ -571,31 +539,53 @@ export function drumFill() {
   }
 }
 
-function useDrunkIdle(setDrunk: (drunk: boolean) => void) {
+function useDrunkAfterPints(setDrunk: (drunk: boolean) => void) {
   useEffect(() => {
     let timer = 0;
-    let isDrunk = false;
-    const reset = () => {
-      if (isDrunk) {
-        isDrunk = false;
-        setDrunk(false);
-        sayEgg("drunk");
-      }
+    const onDrunk = () => {
+      setDrunk(true);
+      findEgg("drunk");
+      sayEgg("drunk");
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        isDrunk = true;
-        setDrunk(true);
-        findEgg("drunk");
-      }, IDLE_MS);
+        setDrunk(false);
+        pints = 0;
+        sayEgg("drunk", 1);
+      }, DRUNK_MS);
     };
-    const events = ["mousemove", "keydown", "scroll", "touchstart", "click"];
-    for (const e of events) window.addEventListener(e, reset, { passive: true });
-    reset();
+    window.addEventListener(DRUNK_EVENT, onDrunk);
     return () => {
       window.clearTimeout(timer);
-      for (const e of events) window.removeEventListener(e, reset);
+      window.removeEventListener(DRUNK_EVENT, onDrunk);
     };
   }, [setDrunk]);
+}
+
+const noSubscription = () => () => {};
+
+function PrintSetlist({ lines }: { lines: string[] }) {
+  const body = useSyncExternalStore(
+    noSubscription,
+    () => document.body,
+    () => null,
+  );
+  if (!body) return null;
+  return createPortal(
+    <ol className="print-setlist" aria-hidden="true">
+      {lines.map((line, i) => (
+        <li key={i}>{line}</li>
+      ))}
+    </ol>,
+    body,
+  );
+}
+
+function usePrintSetlist() {
+  useEffect(() => {
+    const onPrint = () => findEgg("print");
+    window.addEventListener("beforeprint", onPrint);
+    return () => window.removeEventListener("beforeprint", onPrint);
+  }, []);
 }
 
 function useAwayTitle(awayTitles: string[]) {

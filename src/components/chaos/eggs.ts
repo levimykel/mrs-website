@@ -1,5 +1,5 @@
 export const EGG_IDS = [
-  "konami",
+  "countin",
   "mrs",
   "beer",
   "martin",
@@ -16,7 +16,7 @@ export const EGG_IDS = [
   "pick",
   "cookies",
   "cookiejar",
-  "lost",
+  "print",
   "bottom",
 ] as const;
 
@@ -63,7 +63,7 @@ export function findEgg(id: EggId) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...found]));
   } catch {}
   window.dispatchEvent(new CustomEvent(EGG_EVENT, { detail: { id, isNew, total: found.size } }));
-  if (isNew) toast(`🥚 ${eggText.get(id)?.name || id} (${found.size}/${EGG_COUNT})`);
+  if (isNew) toast(`🤘 ${eggText.get(id)?.name || id} (${found.size}/${EGG_COUNT})`);
 }
 
 export function toast(message: string) {

@@ -5,7 +5,6 @@ import type { SettingsDocument } from "../../prismicio-types";
 import { splitHidden } from "@/lib/hidden";
 import { EggCounter } from "./chaos/EggCounter";
 import { AiDisclaimer } from "./chaos/FooterJokes";
-import { EggTrigger } from "./chaos/EggTrigger";
 import { withCool } from "./CoolAndGood";
 import { VisitorCounter } from "./chaos/VisitorCounter";
 
@@ -20,17 +19,7 @@ export function Footer({ settings }: { settings: SettingsDocument | null }) {
       {data?.ai_disclaimer ? <AiDisclaimer text={data.ai_disclaimer} /> : null}
       {data?.sign_off ? <p className="sign-off">{withCool(data.sign_off)}</p> : null}
       {data?.made_in ? (
-        <p className="made-in">
-          {madeIn ? (
-            <>
-              {madeIn.before}
-              <EggTrigger egg="desert">{madeIn.hidden}</EggTrigger>
-              {madeIn.after}
-            </>
-          ) : (
-            data.made_in
-          )}
-        </p>
+        <p className="made-in">{madeIn ? `${madeIn.before}${madeIn.hidden}${madeIn.after}` : data.made_in}</p>
       ) : null}
       {data && isFilled.link(data.instagram) ? (
         <PrismicNextLink field={data.instagram} className="insta">

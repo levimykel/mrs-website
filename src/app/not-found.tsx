@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LostEgg } from "@/components/chaos/LostEgg";
 
 export default function NotFound() {
   return (
@@ -11,11 +10,16 @@ export default function NotFound() {
         This page doesn&rsquo;t exist. Or it did, and a tumbleweed took it. Either way, the bar is that way
         <span className="lost-arrow"> 👉</span>
       </p>
-      <Image src="/legacy/zati.jpg" alt="Someone who also got lost" width={320} height={320} className="shaky-img lost-img" />
+      <Image
+        src="/legacy/zati.jpg"
+        alt="Someone who also got lost"
+        width={320}
+        height={320}
+        className="shaky-img lost-img"
+      />
       <Link href="/" className="chaos-button">
         Take me home (I know a shortcut through the dunes)
       </Link>
-      <LostEgg />
     </section>
   );
 }
