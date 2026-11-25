@@ -26,9 +26,11 @@
                   "logo",
                   "pick",
                   "cookies",
+                  "unplug",
                   "cookiejar",
                   "print",
-                  "bottom"
+                  "bottom",
+                  "eleven"
                 ]
               },
               "type": "Select"
