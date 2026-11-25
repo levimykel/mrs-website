@@ -14,10 +14,10 @@ export const EGG_IDS = [
   "away",
   "logo",
   "pick",
-  "cookies",
+  "unplug",
   "cookiejar",
   "print",
-  "bottom",
+  "eleven",
 ] as const;
 
 export type EggId = (typeof EGG_IDS)[number];

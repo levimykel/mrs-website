@@ -17,7 +17,6 @@ import { Footer } from "@/components/Footer";
 import { ChaosLayer } from "@/components/chaos/ChaosLayer";
 import { Shouts } from "@/components/chaos/Shouts";
 import { HiddenPick } from "@/components/chaos/HiddenPick";
-import { BeerPolicy } from "@/components/chaos/BeerPolicy";
 import "./globals.css";
 
 const marker = Permanent_Marker({
@@ -90,7 +89,6 @@ async function SettingsHeader() {
     <>
       <Header settings={settings} />
       <ChaosLayer
-        awayTitles={data?.away_titles.map((t) => t.text ?? "").filter(Boolean) ?? []}
         labels={{
           mosh: data?.mosh_label ?? "",
           moshMessage: data?.mosh_message ?? "",
@@ -128,20 +126,5 @@ async function SettingsHeader() {
 
 async function SettingsFooter() {
   const settings = await getSettings(await getPreviewRef());
-  const data = settings?.data;
-  return (
-    <>
-      <Footer settings={settings} />
-      <BeerPolicy
-        text={{
-          text: data?.cookie_text ?? "",
-          textAgain: data?.cookie_text_again ?? "",
-          accept: data?.cookie_accept ?? "",
-          alsoAccept: data?.cookie_also_accept ?? "",
-          decline: data?.cookie_decline ?? "",
-          declineMessage: data?.cookie_decline_message ?? "",
-        }}
-      />
-    </>
-  );
+  return <Footer settings={settings} />;
 }

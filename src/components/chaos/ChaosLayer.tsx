@@ -2,27 +2,13 @@
 
 import { useEffect, useState, useSyncExternalStore, type Dispatch, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
+import { AmpCable } from "./AmpCable";
 import { eggMessages, findEgg, registerEggText, sayEgg, toast, TOAST_EVENT, type EggText } from "./eggs";
-import {
-  playBassDrop,
-  playBurp,
-  playDesertRiff,
-  playDrumFill,
-  playFeedbackScreech,
-  playPowerChord,
-  playYeaaap,
-} from "./sounds";
+import { playBassDrop, playBurp, playDesertRiff, playDrumFill, playFeedbackScreech, playPowerChord } from "./sounds";
 
 const DRUNK_PINTS = 4;
 const DRUNK_MS = 45_000;
 const DRUNK_EVENT = "mrs:drunk";
-
-const DEFAULT_AWAY_TITLES = [
-  "come back, the amp is getting cold",
-  "MRS misses you 🥺",
-  "you left the amp on",
-  "Vincent is still counting you in",
-];
 
 type Toast = { id: number; message: string };
 
@@ -35,15 +21,7 @@ export type ChaosLabels = {
   soberOff: string;
 };
 
-export function ChaosLayer({
-  awayTitles,
-  labels,
-  eggs,
-}: {
-  awayTitles: string[];
-  labels: ChaosLabels;
-  eggs: EggText[];
-}) {
+export function ChaosLayer({ labels, eggs }: { labels: ChaosLabels; eggs: EggText[] }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [drunk, setDrunk] = useState(false);
   const [sober, setSober] = useState(false);
@@ -55,10 +33,8 @@ export function ChaosLayer({
   useToasts(setToasts);
   useCountIn();
   useDrunkAfterPints(setDrunk);
-  useAwayTitle(awayTitles.length > 0 ? awayTitles : DEFAULT_AWAY_TITLES);
+  useWhileYouWereAway();
   useScrollTilt();
-  useBubbleTrail();
-  useBottomOfTheBarrel();
   usePrintSetlist();
 
   useEffect(() => {
@@ -81,6 +57,7 @@ export function ChaosLayer({
           </div>
         ))}
       </div>
+      <AmpCable />
       {labels.mosh ? (
         <button type="button" className="mosh-button" onClick={moshPit}>
           {labels.mosh}
@@ -588,21 +565,35 @@ function usePrintSetlist() {
   }, []);
 }
 
-function useAwayTitle(awayTitles: string[]) {
+const SHORT_ABSENCE_MS = 5000;
+const SONG_MS = 90_000;
+
+function useWhileYouWereAway() {
   useEffect(() => {
-    let original = document.title;
+    let leftAt = 0;
+    let nextSong = 0;
     const onVisibility = () => {
       if (document.hidden) {
-        original = document.title;
-        document.title = awayTitles[Math.floor(Math.random() * awayTitles.length)];
-      } else {
-        document.title = original;
-        findEgg("away");
+        leftAt = Date.now();
+        return;
       }
+      const away = Date.now() - leftAt;
+      if (!leftAt || away < SHORT_ABSENCE_MS) return;
+      const [missedTemplate, ...shortAbsences] = eggMessages("away");
+      const songs = eggMessages("print").slice(1);
+      const missed = Math.min(4, Math.floor(away / SONG_MS));
+      if (missed > 0 && songs.length > 0 && missedTemplate) {
+        const titles = Array.from({ length: missed }, (_, i) => songs[(nextSong + i) % songs.length]);
+        nextSong += missed;
+        toast(missedTemplate.replaceAll("{songs}", titles.join(", ")));
+      } else if (shortAbsences.length > 0) {
+        toast(shortAbsences[Math.floor(Math.random() * shortAbsences.length)]);
+      }
+      findEgg("away");
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [awayTitles]);
+  }, []);
 }
 
 function useScrollTilt() {
@@ -620,44 +611,5 @@ function useScrollTilt() {
     };
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
-  }, []);
-}
-
-function useBubbleTrail() {
-  useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    let last = 0;
-    const onMove = (event: MouseEvent) => {
-      const now = performance.now();
-      if (now - last < 45) return;
-      last = now;
-      const bubble = document.createElement("span");
-      bubble.className = "bubble";
-      bubble.style.left = `${event.clientX}px`;
-      bubble.style.top = `${event.clientY}px`;
-      const size = 4 + Math.random() * 10;
-      bubble.style.width = `${size}px`;
-      bubble.style.height = `${size}px`;
-      document.body.appendChild(bubble);
-      window.setTimeout(() => bubble.remove(), 1100);
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-}
-
-function useBottomOfTheBarrel() {
-  useEffect(() => {
-    let triggered = false;
-    const onScroll = () => {
-      if (triggered) return;
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
-        triggered = true;
-        findEgg("bottom");
-        if (Math.random() < 0.5) playYeaaap({ pitch: 0.6 });
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 }

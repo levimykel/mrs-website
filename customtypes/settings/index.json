@@ -37,20 +37,6 @@
         },
         "type": "Group"
       },
-      "away_titles": {
-        "config": {
-          "fields": {
-            "text": {
-              "config": {
-                "label": "Text"
-              },
-              "type": "Text"
-            }
-          },
-          "label": "Tab titles when the visitor leaves"
-        },
-        "type": "Group"
-      },
       "instagram": {
         "config": {
           "allowTargetBlank": true,
@@ -255,42 +241,6 @@
       "sober_off_message": {
         "config": {
           "label": "Pop-up when switching back to drunk"
-        },
-        "type": "Text"
-      },
-      "cookie_text": {
-        "config": {
-          "label": "Beer policy text"
-        },
-        "type": "Text"
-      },
-      "cookie_text_again": {
-        "config": {
-          "label": "Beer policy text, second time"
-        },
-        "type": "Text"
-      },
-      "cookie_accept": {
-        "config": {
-          "label": "Accept button"
-        },
-        "type": "Text"
-      },
-      "cookie_also_accept": {
-        "config": {
-          "label": "Also accept button"
-        },
-        "type": "Text"
-      },
-      "cookie_decline": {
-        "config": {
-          "label": "Decline button"
-        },
-        "type": "Text"
-      },
-      "cookie_decline_message": {
-        "config": {
-          "label": "Pop-up when clicking decline"
         },
         "type": "Text"
       }

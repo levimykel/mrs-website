@@ -234,7 +234,7 @@ export interface EasterEggsDocumentDataEggsItem {
 	 * - **API ID Path**: easter_eggs.eggs[].egg
 	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
-	egg: prismic.SelectField<"countin" | "mrs" | "beer" | "martin" | "vincent" | "slop" | "desert" | "fresco" | "falling" | "toerack" | "yeaaap" | "drunk" | "away" | "logo" | "pick" | "cookies" | "unplug" | "cookiejar" | "print" | "bottom" | "eleven">;
+	egg: prismic.SelectField<"countin" | "mrs" | "beer" | "martin" | "vincent" | "slop" | "desert" | "fresco" | "falling" | "toerack" | "yeaaap" | "drunk" | "away" | "logo" | "pick" | "unplug" | "cookiejar" | "print" | "eleven">;
 	
 	/**
 	 * Name (shown when found) field in *Easter eggs → Easter eggs*
@@ -618,21 +618,6 @@ export interface SettingsDocumentDataMarqueeItem {
 }
 
 /**
- * Item in *Settings → Tab titles when the visitor leaves*
- */
-export interface SettingsDocumentDataAwayTitlesItem {
-	/**
-	 * Text field in *Settings → Tab titles when the visitor leaves*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.away_titles[].text
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	text: prismic.KeyTextField;
-}
-
-/**
  * Item in *Settings → Shouts (cut-outs that pop up with a speech bubble)*
  */
 export interface SettingsDocumentDataShoutsItem {
@@ -779,17 +764,6 @@ interface SettingsDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	marquee: prismic.GroupField<Simplify<SettingsDocumentDataMarqueeItem>>;
-	
-	/**
-	 * Tab titles when the visitor leaves field in *Settings*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.away_titles[]
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	away_titles: prismic.GroupField<Simplify<SettingsDocumentDataAwayTitlesItem>>;
 	
 	/**
 	 * Instagram field in *Settings*
@@ -1028,72 +1002,6 @@ interface SettingsDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	sober_off_message: prismic.KeyTextField;
-	
-	/**
-	 * Beer policy text field in *Settings*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.cookie_text
-	 * - **Tab**: Buttons & pop-ups
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	cookie_text: prismic.KeyTextField;
-	
-	/**
-	 * Beer policy text, second time field in *Settings*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.cookie_text_again
-	 * - **Tab**: Buttons & pop-ups
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	cookie_text_again: prismic.KeyTextField;
-	
-	/**
-	 * Accept button field in *Settings*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.cookie_accept
-	 * - **Tab**: Buttons & pop-ups
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	cookie_accept: prismic.KeyTextField;
-	
-	/**
-	 * Also accept button field in *Settings*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.cookie_also_accept
-	 * - **Tab**: Buttons & pop-ups
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	cookie_also_accept: prismic.KeyTextField;
-	
-	/**
-	 * Decline button field in *Settings*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.cookie_decline
-	 * - **Tab**: Buttons & pop-ups
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	cookie_decline: prismic.KeyTextField;
-	
-	/**
-	 * Pop-up when clicking decline field in *Settings*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.cookie_decline_message
-	 * - **Tab**: Buttons & pop-ups
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	cookie_decline_message: prismic.KeyTextField;
 }
 
 /**
@@ -2218,7 +2126,6 @@ declare module "@prismicio/client" {
 			SettingsDocument,
 			SettingsDocumentData,
 			SettingsDocumentDataMarqueeItem,
-			SettingsDocumentDataAwayTitlesItem,
 			SettingsDocumentDataShoutsItem,
 			SettingsDocumentDataLanguagesItem,
 			AllDocumentTypes,
