@@ -49,7 +49,7 @@ export function readFoundEggs(): Set<string> {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(parsed) ? parsed.filter((v) => typeof v === "string") : []);
+    return new Set(Array.isArray(parsed) ? parsed.filter((v) => EGG_IDS.some((id) => id === v)) : []);
   } catch {
     return new Set();
   }
