@@ -4,6 +4,7 @@ import BandMembers from "./BandMembers";
 import BeerCellar from "./BeerCellar";
 import ChaosHero from "./ChaosHero";
 import GigList from "./GigList";
+import InstagramPosts from "./InstagramPosts";
 import Manifesto from "./Manifesto";
 import MerchTable from "./MerchTable";
 import Music from "./Music";
@@ -18,6 +19,7 @@ export const components = {
 	beer_cellar: BeerCellar,
 	chaos_hero: ChaosHero,
 	gig_list: GigList,
+	instagram_posts: InstagramPosts,
 	manifesto: Manifesto,
 	merch_table: MerchTable,
 	music: Music,

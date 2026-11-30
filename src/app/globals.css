@@ -31,13 +31,22 @@ body {
 a,
 button,
 label,
-select {
-  cursor: pointer;
+select,
+summary {
+  cursor: var(--point, pointer);
 }
 
 html.horns,
 html.horns * {
   cursor: var(--horns, pointer) !important;
+}
+
+html.holding,
+html.holding * {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 html.lit,
@@ -968,7 +977,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   border: 0;
   opacity: 0.55;
   rotate: -25deg;
-  cursor: pointer;
+  cursor: var(--point, pointer);
 }
 
 .hidden-cookie:hover {
@@ -1150,7 +1159,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   border: 3px solid var(--ink);
   border-radius: 6px;
   box-shadow: 4px 4px 0 var(--pink);
-  cursor: pointer;
+  cursor: var(--point, pointer);
 }
 
 .amp-knob {
@@ -1164,7 +1173,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   background: #e8e8e8;
   border: 3px solid var(--ink);
   border-radius: 50%;
-  cursor: pointer;
+  cursor: var(--point, pointer);
 }
 
 .amp-knob span {
@@ -1204,9 +1213,10 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
 .lighter-hand {
   position: fixed;
   width: 90px;
-  height: 171px;
-  translate: -50% -4px;
+  height: 150px;
+  translate: -50% -8px;
   transform-origin: 50% 100%;
+  user-select: none;
 }
 
 .lighter-you {
@@ -1216,66 +1226,71 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
 
 .lighter-crowd {
   top: auto;
-  bottom: calc(var(--rise) - 100px);
-  scale: 0.75;
+  bottom: calc(var(--rise) - 90px);
+  scale: 0.8;
   animation:
     crowd-rise 0.7s ease-out both,
     lighter-sway 2.6s ease-in-out infinite alternate;
   --sway: 9deg;
 }
 
-.hand-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.hand-svg * {
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linejoin: round;
-}
-
-.hand-arm,
-.hand-fist,
-.hand-thumb {
-  fill: #f1c27d;
-}
-
-.hand-finger {
-  fill: #f1c27d;
-  stroke-width: 2.5;
-}
-
-.hand-band {
-  fill: var(--ink);
-}
-
-.hand-stud {
-  fill: #d9d9d9;
-  stroke-width: 1;
-}
-
 .hand-lighter {
-  fill: var(--pink);
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 20px;
+  height: 58px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, #c2185b, var(--pink) 45%, #ff7ab8 55%, #c2185b);
+  border: 3px solid var(--ink);
+  border-radius: 4px;
 }
 
-.hand-hood {
-  fill: #c9c9c9;
+.hand-lighter::before {
+  position: absolute;
+  inset: -3px -3px auto;
+  height: 14px;
+  content: "";
+  background: linear-gradient(90deg, #888, #eee 50%, #888);
+  border: 3px solid var(--ink);
+  border-radius: 3px 3px 0 0;
 }
 
-.lighter-crowd .hand-svg * {
-  fill: #1d110b;
-  stroke: #000;
+.hand-fist {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  translate: -50% 0;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 72px;
+  line-height: 1;
+}
+
+.hand-arm {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  width: 38px;
+  height: 220px;
+  translate: -50% 0;
+  background: #1d110b;
+  border-radius: 12px 12px 0 0;
+}
+
+.lighter-crowd .hand-fist {
+  filter: brightness(0.12);
+}
+
+.lighter-crowd .hand-lighter {
+  filter: brightness(0.3);
 }
 
 .lighter-flame {
   position: absolute;
-  bottom: calc(100% - 4px);
+  bottom: calc(100% - 8px);
   left: 50%;
-  width: 16px;
-  height: 30px;
+  width: 18px;
+  height: 34px;
   translate: -50% 0;
   background: radial-gradient(ellipse at 50% 75%, #fff 0 15%, #ffe066 30%, #ff8c00 60%, transparent 72%);
   border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
@@ -1360,7 +1375,7 @@ html.eleven main h2 {
   background: var(--paper);
   border: 2px solid var(--yellow);
   border-radius: 0.3rem;
-  cursor: pointer;
+  cursor: var(--point, pointer);
   color-scheme: light;
 }
 
@@ -1916,4 +1931,28 @@ html.sober .shout {
 .photo-gallery .polaroid figcaption {
   margin-top: 0.65rem;
   font-family: var(--font-marker);
+}
+
+.insta-pile {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 2.5rem 2rem;
+  margin-top: 2rem;
+}
+
+.insta-card {
+  padding: 0.6rem;
+  background: #fff;
+  box-shadow: 6px 6px 0 rgb(0 0 0 / 0.45);
+  transform: rotate(var(--rot));
+}
+
+.insta-card .instagram-media {
+  min-width: 0 !important;
+  margin: 0 !important;
+  font-family: var(--font-marker);
+}
+
+.insta-follow {
+  margin-top: 2.5rem;
 }

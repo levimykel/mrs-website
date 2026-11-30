@@ -1,26 +1,36 @@
 import { useEffect } from "react";
 
 const LINGER_MS = 450;
+const SIZE = 40;
 
-function drawHorns() {
+function emojiCursor(emoji: string) {
   const canvas = document.createElement("canvas");
-  canvas.width = 40;
-  canvas.height = 40;
-  const context = canvas.getContext("2d");
+  canvas.width = SIZE;
+  canvas.height = SIZE;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) return null;
-  context.font = "32px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
-  context.textBaseline = "top";
-  context.fillText("🤘", 2, 4);
-  return canvas.toDataURL();
+  context.font = "30px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.fillText(emoji, SIZE / 2, SIZE / 2 + 2);
+
+  const pixels = context.getImageData(0, 0, SIZE, SIZE).data;
+  const top = pixels.findIndex((value, i) => i % 4 === 3 && value > 128);
+  if (top < 0) return null;
+  const x = Math.floor(top / 4) % SIZE;
+  const y = Math.floor(top / 4 / SIZE);
+  return `url("${canvas.toDataURL()}") ${x} ${y}, pointer`;
 }
 
-export function useHornsCursor() {
+export function useEmojiCursors() {
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
     const root = document.documentElement;
-    const horns = drawHorns();
-    if (!horns) return;
-    root.style.setProperty("--horns", `url("${horns}") 10 6, pointer`);
+    const point = emojiCursor("👆");
+    const horns = emojiCursor("🤘");
+    if (!point || !horns) return;
+    root.style.setProperty("--point", point);
+    root.style.setProperty("--horns", horns);
 
     let timer = 0;
     const down = (event: PointerEvent) => {
@@ -42,6 +52,7 @@ export function useHornsCursor() {
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
       root.classList.remove("horns");
+      root.style.removeProperty("--point");
       root.style.removeProperty("--horns");
     };
   }, []);

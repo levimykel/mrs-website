@@ -482,7 +482,7 @@ interface GigDocumentData {
  */
 export type GigDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<GigDocumentData>, "gig", Lang>;
 
-type HomepageDocumentDataSlicesSlice = ChaosHeroSlice | BandMembersSlice | BeerCellarSlice | GigListSlice | YeaaapButtonSlice | TheBarSlice | VideoSlice | ManifestoSlice | SlopGallerySlice | MusicSlice | MerchTableSlice | PhotoGallerySlice
+type HomepageDocumentDataSlicesSlice = ChaosHeroSlice | BandMembersSlice | BeerCellarSlice | GigListSlice | YeaaapButtonSlice | TheBarSlice | VideoSlice | ManifestoSlice | SlopGallerySlice | MusicSlice | MerchTableSlice | PhotoGallerySlice | InstagramPostsSlice
 
 /**
  * Content for Homepage documents
@@ -542,7 +542,7 @@ interface HomepageDocumentData {
  */
 export type HomepageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomepageDocumentData>, "homepage", Lang>;
 
-type PageDocumentDataSlicesSlice = ChaosHeroSlice | BandMembersSlice | BeerCellarSlice | GigListSlice | YeaaapButtonSlice | TheBarSlice | VideoSlice | ManifestoSlice | SlopGallerySlice | MusicSlice | MerchTableSlice | PhotoGallerySlice
+type PageDocumentDataSlicesSlice = ChaosHeroSlice | BandMembersSlice | BeerCellarSlice | GigListSlice | YeaaapButtonSlice | TheBarSlice | VideoSlice | ManifestoSlice | SlopGallerySlice | MusicSlice | MerchTableSlice | PhotoGallerySlice | InstagramPostsSlice
 
 /**
  * Content for Page documents
@@ -1381,6 +1381,79 @@ type GigListSliceVariation = GigListSliceDefault
 export type GigListSlice = prismic.SharedSlice<"gig_list", GigListSliceVariation>;
 
 /**
+ * Item in *Instagram Posts → Default → Primary → Posts*
+ */
+export interface InstagramPostsSliceDefaultPrimaryPostsItem {
+	/**
+	 * Instagram post link field in *Instagram Posts → Default → Primary → Posts*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: instagram_posts.default.primary.posts[].post
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	post: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *Instagram Posts → Default → Primary*
+ */
+export interface InstagramPostsSliceDefaultPrimary {
+	/**
+	 * Heading field in *Instagram Posts → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: instagram_posts.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Posts field in *Instagram Posts → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: instagram_posts.default.primary.posts[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	posts: prismic.GroupField<Simplify<InstagramPostsSliceDefaultPrimaryPostsItem>>;
+	
+	/**
+	 * Follow link text (links to the Instagram in Settings) field in *Instagram Posts → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: instagram_posts.default.primary.follow_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	follow_label: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for Instagram Posts Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type InstagramPostsSliceDefault = prismic.SharedSliceVariation<"default", Simplify<InstagramPostsSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Instagram Posts*
+ */
+type InstagramPostsSliceVariation = InstagramPostsSliceDefault
+
+/**
+ * Instagram Posts Shared Slice
+ *
+ * - **API ID**: `instagram_posts`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type InstagramPostsSlice = prismic.SharedSlice<"instagram_posts", InstagramPostsSliceVariation>;
+
+/**
  * Primary content in *Manifesto → Default → Primary*
  */
 export interface ManifestoSliceDefaultPrimary {
@@ -2162,6 +2235,11 @@ declare module "@prismicio/client" {
 			GigListSliceDefaultPrimary,
 			GigListSliceVariation,
 			GigListSliceDefault,
+			InstagramPostsSlice,
+			InstagramPostsSliceDefaultPrimaryPostsItem,
+			InstagramPostsSliceDefaultPrimary,
+			InstagramPostsSliceVariation,
+			InstagramPostsSliceDefault,
 			ManifestoSlice,
 			ManifestoSliceDefaultPrimary,
 			ManifestoSliceVariation,

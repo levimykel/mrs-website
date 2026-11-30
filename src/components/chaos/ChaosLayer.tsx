@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore, type Dispatch, type SetState
 import { createPortal } from "react-dom";
 import { Amp } from "./Amp";
 import { eggMessages, findEgg, registerEggText, sayEgg, toast, TOAST_EVENT, type EggText } from "./eggs";
-import { useHornsCursor } from "./HornsCursor";
+import { useEmojiCursors } from "./cursors";
 import { Lighter } from "./Lighter";
 import { playBassDrop, playBurp, playDesertRiff, playDrumFill, playFeedbackScreech, playPowerChord } from "./sounds";
 
@@ -38,7 +38,7 @@ export function ChaosLayer({ labels, eggs }: { labels: ChaosLabels; eggs: EggTex
   useWhileYouWereAway();
   useScrollTilt();
   usePrintSetlist();
-  useHornsCursor();
+  useEmojiCursors();
 
   useEffect(() => {
     document.documentElement.classList.toggle("drunk", drunk && !sober);

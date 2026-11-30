@@ -1,0 +1,45 @@
+{
+  "id": "instagram_posts",
+  "name": "Instagram Posts",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "posts": {
+          "config": {
+            "fields": {
+              "post": {
+                "config": {
+                  "label": "Instagram post link",
+                  "select": "web"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Posts"
+          },
+          "type": "Group"
+        },
+        "follow_label": {
+          "config": {
+            "label": "Follow link text (links to the Instagram in Settings)"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

@@ -45,7 +45,7 @@ export function Lighter() {
       window.clearInterval(buildTimer);
       start = null;
       lit = false;
-      root.classList.remove("lit");
+      root.classList.remove("lit", "holding");
       setFlame(null);
       setStage(0);
     };
@@ -74,6 +74,7 @@ export function Lighter() {
         return;
       const at = { x: event.clientX, y: event.clientY };
       start = at;
+      root.classList.add("holding");
       holdTimer = window.setTimeout(() => light(at), HOLD_MS);
     };
 
@@ -84,7 +85,7 @@ export function Lighter() {
       else if (Math.hypot(at.x - start.x, at.y - start.y) > STEADY_PX) putOut();
     };
 
-    const onContextMenu = (event: Event) => {
+    const blockWhileHolding = (event: Event) => {
       if (start) event.preventDefault();
     };
 
@@ -93,7 +94,8 @@ export function Lighter() {
     window.addEventListener("pointerup", putOut);
     window.addEventListener("pointercancel", putOut);
     window.addEventListener("blur", putOut);
-    window.addEventListener("contextmenu", onContextMenu);
+    window.addEventListener("contextmenu", blockWhileHolding);
+    window.addEventListener("dragstart", blockWhileHolding);
     return () => {
       putOut();
       window.removeEventListener("pointerdown", onDown);
@@ -101,7 +103,8 @@ export function Lighter() {
       window.removeEventListener("pointerup", putOut);
       window.removeEventListener("pointercancel", putOut);
       window.removeEventListener("blur", putOut);
-      window.removeEventListener("contextmenu", onContextMenu);
+      window.removeEventListener("contextmenu", blockWhileHolding);
+      window.removeEventListener("dragstart", blockWhileHolding);
     };
   }, []);
 
@@ -119,7 +122,7 @@ export function Lighter() {
           style={{ left: `${left}%`, "--rise": `${rise}px`, animationDelay: `0s, ${i * -0.41}s` }}
         >
           <span className="lighter-flame" />
-          <Hand />
+          <Hand crowd />
         </span>
       ))}
       <span className="lighter-hand lighter-you" style={{ left: flame.x, top: flame.y }}>
@@ -130,25 +133,12 @@ export function Lighter() {
   );
 }
 
-function Hand() {
+function Hand({ crowd = false }: { crowd?: boolean }) {
   return (
-    <svg viewBox="0 0 100 190" className="hand-svg">
-      <path className="hand-arm" d="M30 118 C30 150 26 172 24 190 L78 190 C76 172 72 150 72 118 Z" />
-      <rect className="hand-band" x="27" y="128" width="48" height="16" rx="3" />
-      <circle className="hand-stud" cx="37" cy="136" r="2.6" />
-      <circle className="hand-stud" cx="51" cy="136" r="2.6" />
-      <circle className="hand-stud" cx="65" cy="136" r="2.6" />
-      <rect className="hand-lighter" x="38" y="4" width="24" height="70" rx="4" />
-      <rect className="hand-hood" x="38" y="4" width="24" height="14" rx="2" />
-      <path
-        className="hand-fist"
-        d="M24 58 C22 46 32 42 40 46 L74 46 C82 46 84 54 82 62 L82 106 C82 120 70 126 52 126 C34 126 22 118 22 104 Z"
-      />
-      <path className="hand-finger" d="M74 52 C84 52 84 64 74 64 L44 64" />
-      <path className="hand-finger" d="M76 66 C86 66 86 79 76 79 L44 79" />
-      <path className="hand-finger" d="M76 81 C86 81 86 94 76 94 L44 94" />
-      <path className="hand-finger" d="M74 96 C83 96 83 108 74 108 L46 108" />
-      <path className="hand-thumb" d="M28 70 C22 52 30 30 40 20 C46 16 50 22 46 28 C40 38 38 52 40 66 Z" />
-    </svg>
+    <>
+      <span className="hand-lighter" />
+      {crowd ? <span className="hand-arm" /> : null}
+      <span className="hand-fist">✊</span>
+    </>
   );
 }

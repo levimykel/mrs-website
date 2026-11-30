@@ -47,6 +47,9 @@
             },
             "photo_gallery": {
               "type": "SharedSlice"
+            },
+            "instagram_posts": {
+              "type": "SharedSlice"
             }
           }
         },
