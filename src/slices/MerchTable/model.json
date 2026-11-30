@@ -75,8 +75,7 @@
         "buy_link": {
           "config": {
             "allowTargetBlank": true,
-            "label": "How to buy (link)",
-            "select": "web"
+            "label": "How to buy (link)"
           },
           "type": "Link"
         },
