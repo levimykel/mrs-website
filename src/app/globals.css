@@ -11,12 +11,10 @@
   --scroll-tilt: 0deg;
   --yeaaap-tilt: 0;
   --pick-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 30C10 24 3 15 3 9 3 4 9 2 16 2s13 2 13 7c0 6-7 15-13 21z' fill='%23ff2e88' stroke='%23111' stroke-width='2'/%3E%3Ctext x='16' y='15' font-size='8' text-anchor='middle' font-family='Impact' fill='%23111'%3EMRS%3C/text%3E%3C/svg%3E");
-  --pick: var(--pick-image) 4 4, auto;
 }
 
 html {
   background: var(--ink);
-  cursor: var(--pick);
 }
 
 body {
@@ -31,8 +29,20 @@ body {
 }
 
 a,
-button {
-  cursor: var(--pick);
+button,
+label,
+select {
+  cursor: pointer;
+}
+
+html.horns,
+html.horns * {
+  cursor: var(--horns, pointer) !important;
+}
+
+html.lit,
+html.lit * {
+  cursor: none !important;
 }
 
 ::selection {
@@ -933,43 +943,6 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   rotate: 14deg;
 }
 
-.merch-stamp {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  padding: 0.2rem 0.6rem;
-  font-family: var(--font-metal);
-  font-size: 1.6rem;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #c8102e;
-  border: 4px solid #c8102e;
-  rotate: -18deg;
-  mix-blend-mode: multiply;
-  background: rgb(255 255 255 / 0.6);
-}
-
-.merch-item h3 {
-  margin-top: 0.75rem;
-  font-family: var(--font-marker);
-  font-size: 1.4rem;
-}
-
-.merch-sizes {
-  font-size: 0.85rem;
-  opacity: 0.8;
-}
-
-.merch-sold-out img {
-  filter: grayscale(1);
-}
-
-.cart-button:disabled {
-  background: #ccc;
-  text-decoration: line-through;
-}
-
 .merch-buy {
   margin-top: 2.5rem;
 }
@@ -1218,55 +1191,118 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   position: fixed;
   inset: 0;
   z-index: 95;
+  overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 100%, rgb(255 140 0 / 0.18), rgb(10 4 0 / 0.72) 65%);
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgb(255 140 0 / calc(0.15 + var(--glow) * 0.3)),
+    rgb(10 4 0 / calc(0.72 - var(--glow) * 0.12)) 65%
+  );
   animation: lights-down 0.6s ease-out;
 }
 
-.lighter {
+.lighter-hand {
   position: fixed;
-  width: 14px;
-  height: 30px;
-  translate: -50% 0;
-  background: linear-gradient(90deg, var(--pink), #ff8fc8 40%, var(--pink));
-  border: 2px solid var(--ink);
-  border-radius: 3px;
+  width: 90px;
+  height: 171px;
+  translate: -50% -4px;
+  transform-origin: 50% 100%;
+}
+
+.lighter-you {
+  animation: lighter-sway 3.2s ease-in-out infinite alternate;
+  --sway: 4deg;
 }
 
 .lighter-crowd {
-  bottom: -6px;
+  top: auto;
+  bottom: calc(var(--rise) - 100px);
   scale: 0.75;
-  animation: lighter-sway 2.6s ease-in-out infinite alternate;
-  transform-origin: 50% 100%;
+  animation:
+    crowd-rise 0.7s ease-out both,
+    lighter-sway 2.6s ease-in-out infinite alternate;
+  --sway: 9deg;
+}
+
+.hand-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hand-svg * {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.hand-arm,
+.hand-fist,
+.hand-thumb {
+  fill: #f1c27d;
+}
+
+.hand-finger {
+  fill: #f1c27d;
+  stroke-width: 2.5;
+}
+
+.hand-band {
+  fill: var(--ink);
+}
+
+.hand-stud {
+  fill: #d9d9d9;
+  stroke-width: 1;
+}
+
+.hand-lighter {
+  fill: var(--pink);
+}
+
+.hand-hood {
+  fill: #c9c9c9;
+}
+
+.lighter-crowd .hand-svg * {
+  fill: #1d110b;
+  stroke: #000;
 }
 
 .lighter-flame {
   position: absolute;
-  bottom: calc(100% + 1px);
+  bottom: calc(100% - 4px);
   left: 50%;
-  width: 12px;
-  height: 22px;
+  width: 16px;
+  height: 30px;
   translate: -50% 0;
   background: radial-gradient(ellipse at 50% 75%, #fff 0 15%, #ffe066 30%, #ff8c00 60%, transparent 72%);
   border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
-  filter: drop-shadow(0 0 8px #ffb300);
+  filter: drop-shadow(0 0 calc(8px + var(--glow) * 14px) #ffb300);
   transform-origin: 50% 100%;
+  scale: var(--flame);
   animation: flicker 0.18s ease-in-out infinite alternate;
 }
 
 @keyframes flicker {
   to {
-    scale: 0.85 1.12;
-    rotate: 4deg;
+    transform: scale(0.85, 1.12) rotate(4deg);
   }
 }
 
 @keyframes lighter-sway {
   from {
-    rotate: -9deg;
+    rotate: calc(var(--sway) * -1);
   }
   to {
-    rotate: 9deg;
+    rotate: var(--sway);
+  }
+}
+
+@keyframes crowd-rise {
+  from {
+    translate: -50% 140px;
   }
 }
 
@@ -1298,10 +1334,6 @@ html.eleven main h2 {
   border: 3px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
   transform: rotate(4deg);
-}
-
-.egg-trigger {
-  cursor: var(--pick);
 }
 
 .language-controls {

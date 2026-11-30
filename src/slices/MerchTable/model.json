@@ -58,19 +58,14 @@
                 },
                 "type": "Text"
               },
-              "stock": {
+              "real": {
                 "config": {
-                  "default_value": "in stock",
-                  "label": "Stock",
-                  "options": [
-                    "in stock",
-                    "almost gone",
-                    "sold out",
-                    "only at gigs",
-                    "does not exist"
-                  ]
+                  "default_value": false,
+                  "label": "Real merch (sold at shows)",
+                  "placeholder_false": "Joke",
+                  "placeholder_true": "Real"
                 },
-                "type": "Select"
+                "type": "Boolean"
               }
             },
             "label": "Items"
@@ -97,12 +92,6 @@
           },
           "type": "Text"
         },
-        "sold_out_label": {
-          "config": {
-            "label": "Sold-out button"
-          },
-          "type": "Text"
-        },
         "sizes_label": {
           "config": {
             "label": "Sizes label"
@@ -126,6 +115,20 @@
               }
             },
             "label": "Cart pop-ups"
+          },
+          "type": "Group"
+        },
+        "real_cart_messages": {
+          "config": {
+            "fields": {
+              "text": {
+                "config": {
+                  "label": "Pop-up"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Cart pop-ups for real merch"
           },
           "type": "Group"
         }

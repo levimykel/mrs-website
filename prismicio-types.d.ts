@@ -1484,15 +1484,15 @@ export interface MerchTableSliceDefaultPrimaryItemsItem {
 	description: prismic.KeyTextField;
 	
 	/**
-	 * Stock field in *Merch Table → Default → Primary → Items*
+	 * Real merch (sold at shows) field in *Merch Table → Default → Primary → Items*
 	 *
-	 * - **Field Type**: Select
+	 * - **Field Type**: Boolean
 	 * - **Placeholder**: *None*
-	 * - **Default Value**: in stock
-	 * - **API ID Path**: merch_table.default.primary.items[].stock
-	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 * - **Default Value**: false
+	 * - **API ID Path**: merch_table.default.primary.items[].real
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
 	 */
-	stock: prismic.SelectField<"in stock" | "almost gone" | "sold out" | "only at gigs" | "does not exist", "filled">;
+	real: prismic.BooleanField;
 }
 
 /**
@@ -1505,6 +1505,21 @@ export interface MerchTableSliceDefaultPrimaryCartMessagesItem {
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: merch_table.default.primary.cart_messages[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+}
+
+/**
+ * Item in *Merch Table → Default → Primary → Cart pop-ups for real merch*
+ */
+export interface MerchTableSliceDefaultPrimaryRealCartMessagesItem {
+	/**
+	 * Pop-up field in *Merch Table → Default → Primary → Cart pop-ups for real merch*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: merch_table.default.primary.real_cart_messages[].text
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	text: prismic.KeyTextField;
@@ -1575,16 +1590,6 @@ export interface MerchTableSliceDefaultPrimary {
 	in_cart_label: prismic.KeyTextField;
 	
 	/**
-	 * Sold-out button field in *Merch Table → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: merch_table.default.primary.sold_out_label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	sold_out_label: prismic.KeyTextField;
-	
-	/**
 	 * Sizes label field in *Merch Table → Default → Primary*
 	 *
 	 * - **Field Type**: Text
@@ -1613,6 +1618,16 @@ export interface MerchTableSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	cart_messages: prismic.GroupField<Simplify<MerchTableSliceDefaultPrimaryCartMessagesItem>>;
+	
+	/**
+	 * Cart pop-ups for real merch field in *Merch Table → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: merch_table.default.primary.real_cart_messages[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	real_cart_messages: prismic.GroupField<Simplify<MerchTableSliceDefaultPrimaryRealCartMessagesItem>>;
 }
 
 /**
@@ -2154,6 +2169,7 @@ declare module "@prismicio/client" {
 			MerchTableSlice,
 			MerchTableSliceDefaultPrimaryItemsItem,
 			MerchTableSliceDefaultPrimaryCartMessagesItem,
+			MerchTableSliceDefaultPrimaryRealCartMessagesItem,
 			MerchTableSliceDefaultPrimary,
 			MerchTableSliceVariation,
 			MerchTableSliceDefault,

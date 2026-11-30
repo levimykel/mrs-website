@@ -20,17 +20,12 @@ export default function MerchTable({ slice }: MerchTableProps) {
       ) : null}
       <ul className="merch-grid">
         {slice.primary.items.map((item, i) => {
-          const soldOut = item.stock === "sold out";
+          const messages = item.real ? slice.primary.real_cart_messages : slice.primary.cart_messages;
           return (
-            <li
-              key={i}
-              className={`merch-item${soldOut ? " merch-sold-out" : ""}`}
-              style={{ "--rot": `${wobble(i + 47, 5)}deg` }}
-            >
+            <li key={i} className="merch-item" style={{ "--rot": `${wobble(i + 47, 5)}deg` }}>
               <div className="merch-photo">
                 <PrismicNextImage field={item.image} className="shaky-img" fallbackAlt="" />
                 {item.price !== null ? <span className="price-tag">{item.price}€</span> : null}
-                {item.stock && item.stock !== "in stock" ? <span className="merch-stamp">{item.stock}</span> : null}
               </div>
               <h3>{item.name || "Mystery item"}</h3>
               {item.description ? <p>{item.description}</p> : null}
@@ -40,13 +35,8 @@ export default function MerchTable({ slice }: MerchTableProps) {
                 </p>
               ) : null}
               <CartButton
-                disabled={soldOut}
-                labels={{
-                  add: slice.primary.add_to_cart_label ?? "",
-                  inCart: slice.primary.in_cart_label ?? "",
-                  soldOut: slice.primary.sold_out_label ?? "",
-                }}
-                messages={slice.primary.cart_messages.map((m) => m.text ?? "").filter(Boolean)}
+                labels={{ add: slice.primary.add_to_cart_label ?? "", inCart: slice.primary.in_cart_label ?? "" }}
+                messages={messages.map((m) => m.text ?? "").filter(Boolean)}
               />
             </li>
           );
