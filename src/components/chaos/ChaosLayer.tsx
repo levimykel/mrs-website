@@ -2,8 +2,9 @@
 
 import { useEffect, useState, useSyncExternalStore, type Dispatch, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
-import { AmpCable } from "./AmpCable";
+import { Amp } from "./Amp";
 import { eggMessages, findEgg, registerEggText, sayEgg, toast, TOAST_EVENT, type EggText } from "./eggs";
+import { Lighter } from "./Lighter";
 import { playBassDrop, playBurp, playDesertRiff, playDrumFill, playFeedbackScreech, playPowerChord } from "./sounds";
 
 const DRUNK_PINTS = 4;
@@ -57,7 +58,8 @@ export function ChaosLayer({ labels, eggs }: { labels: ChaosLabels; eggs: EggTex
           </div>
         ))}
       </div>
-      <AmpCable />
+      <Amp />
+      <Lighter />
       {labels.mosh ? (
         <button type="button" className="mosh-button" onClick={moshPit}>
           {labels.mosh}

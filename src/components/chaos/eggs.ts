@@ -14,7 +14,7 @@ export const EGG_IDS = [
   "away",
   "logo",
   "pick",
-  "unplug",
+  "lighter",
   "cookiejar",
   "print",
   "eleven",
