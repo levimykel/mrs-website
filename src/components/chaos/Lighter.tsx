@@ -45,7 +45,7 @@ export function Lighter() {
       window.clearInterval(buildTimer);
       start = null;
       lit = false;
-      root.classList.remove("lit", "holding");
+      root.classList.remove("lit", "holding", "touch");
       setFlame(null);
       setStage(0);
     };
@@ -53,6 +53,7 @@ export function Lighter() {
     const light = (at: Point) => {
       lit = true;
       root.classList.add("lit");
+      window.getSelection()?.removeAllRanges();
       setFlame(at);
       findEgg("lighter");
       const lines = eggMessages("lighter");
@@ -75,6 +76,7 @@ export function Lighter() {
       const at = { x: event.clientX, y: event.clientY };
       start = at;
       root.classList.add("holding");
+      root.classList.toggle("touch", event.pointerType !== "mouse");
       holdTimer = window.setTimeout(() => light(at), HOLD_MS);
     };
 

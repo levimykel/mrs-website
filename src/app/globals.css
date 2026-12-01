@@ -50,6 +50,12 @@ html.holding,
 html.holding * {
   -webkit-touch-callout: none;
   -webkit-user-drag: none;
+}
+
+html.holding.touch,
+html.holding.touch *,
+html.lit,
+html.lit * {
   -webkit-user-select: none;
   user-select: none;
 }
@@ -1165,8 +1171,8 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
 }
 
 .lighter-you {
-  translate: -50% -46px;
-  transform-origin: 50% 74px;
+  translate: -50% -40px;
+  transform-origin: 50% 64px;
   scale: 0.42;
   animation: lighter-sway 3.2s ease-in-out infinite alternate;
   --sway: 4deg;
@@ -1185,9 +1191,9 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
 .hand-lighter {
   position: absolute;
   top: 8px;
-  left: calc(50% + 9px);
+  left: calc(50% + 2px);
   width: 20px;
-  height: 58px;
+  height: 84px;
   translate: -50% 0;
   background: linear-gradient(90deg, #c2185b, var(--pink) 45%, #ff7ab8 55%, #c2185b);
   border: 3px solid var(--ink);
@@ -1206,7 +1212,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
 
 .hand-fist {
   position: absolute;
-  top: 38px;
+  top: 28px;
   left: 50%;
   translate: -50% 0;
   rotate: -90deg;
@@ -1217,7 +1223,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
 
 .hand-arm {
   position: absolute;
-  top: 96px;
+  top: 86px;
   left: 50%;
   width: 38px;
   height: 220px;
@@ -1237,7 +1243,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
 .lighter-flame {
   position: absolute;
   bottom: calc(100% - 8px);
-  left: calc(50% + 9px);
+  left: calc(50% + 2px);
   width: 18px;
   height: 34px;
   translate: -50% 0;
