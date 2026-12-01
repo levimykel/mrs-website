@@ -670,6 +670,16 @@ export interface SettingsDocumentDataShoutsItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/number
 	 */
 	head_y: prismic.NumberField;
+	
+	/**
+	 * What they shout (one line per paragraph, one is picked at random) field in *Settings → Shouts (cut-outs that pop up with a speech bubble)*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.shouts[].lines
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	lines: prismic.RichTextField;
 }
 
 /**

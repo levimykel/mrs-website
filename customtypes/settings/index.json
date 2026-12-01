@@ -90,6 +90,13 @@
                 "placeholder": "20"
               },
               "type": "Number"
+            },
+            "lines": {
+              "config": {
+                "label": "What they shout (one line per paragraph, one is picked at random)",
+                "multi": "paragraph"
+              },
+              "type": "StructuredText"
             }
           },
           "label": "Shouts (cut-outs that pop up with a speech bubble)"
