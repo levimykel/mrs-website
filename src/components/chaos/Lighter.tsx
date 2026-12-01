@@ -32,6 +32,7 @@ type Point = { x: number; y: number };
 export function Lighter() {
   const [flame, setFlame] = useState<Point | null>(null);
   const [stage, setStage] = useState(0);
+  const [order, setOrder] = useState<number[]>([]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -53,6 +54,7 @@ export function Lighter() {
     const light = (at: Point) => {
       lit = true;
       root.classList.add("lit");
+      setOrder(shuffled(CROWD.length));
       window.getSelection()?.removeAllRanges();
       setFlame(at);
       findEgg("lighter");
@@ -112,7 +114,7 @@ export function Lighter() {
 
   if (!flame) return null;
 
-  const crowd = CROWD.slice(0, Math.min(CROWD.length, 5 + stage));
+  const crowd = order.slice(0, 5 + stage).flatMap((i) => CROWD[i] ?? []);
   const style: CSSProperties = { "--glow": stage / MAX_STAGE, "--flame": 1 + stage * 0.06 };
 
   return (
@@ -143,4 +145,13 @@ function Hand({ crowd = false }: { crowd?: boolean }) {
       <span className="hand-fist">✊</span>
     </>
   );
+}
+
+function shuffled(length: number) {
+  const order = Array.from({ length }, (_, i) => i);
+  for (let i = length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
 }
