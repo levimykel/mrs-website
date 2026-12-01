@@ -67,12 +67,6 @@
               },
               "type": "Image"
             },
-            "text": {
-              "config": {
-                "label": "What they shout"
-              },
-              "type": "Text"
-            },
             "head_x": {
               "config": {
                 "label": "Head centre across (% from left)",

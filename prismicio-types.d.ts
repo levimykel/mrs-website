@@ -642,16 +642,6 @@ export interface SettingsDocumentDataShoutsItem {
 	image: prismic.ImageField<never>;
 	
 	/**
-	 * What they shout field in *Settings → Shouts (cut-outs that pop up with a speech bubble)*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.shouts[].text
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	text: prismic.KeyTextField;
-	
-	/**
 	 * Head centre across (% from left) field in *Settings → Shouts (cut-outs that pop up with a speech bubble)*
 	 *
 	 * - **Field Type**: Number
