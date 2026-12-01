@@ -28,6 +28,11 @@ body {
   overflow-x: hidden;
 }
 
+html,
+html * {
+  cursor: var(--point, auto);
+}
+
 a,
 button,
 label,
@@ -1136,66 +1141,6 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   animation: toast-in 0.4s cubic-bezier(0.2, 2, 0.4, 1);
 }
 
-.amp {
-  position: fixed;
-  z-index: 90;
-  right: 1.2rem;
-  bottom: 4.5rem;
-  width: 68px;
-  height: 56px;
-}
-
-.amp-body {
-  position: absolute;
-  inset: 10px 0 0;
-  padding: 18px 0 0;
-  font-family: var(--font-marker);
-  font-size: 0.7rem;
-  color: var(--yellow);
-  background:
-    repeating-linear-gradient(45deg, #2a2a2a 0 3px, #1a1a1a 3px 6px) 6px 14px / calc(100% - 12px) calc(100% - 20px)
-      no-repeat,
-    #111;
-  border: 3px solid var(--ink);
-  border-radius: 6px;
-  box-shadow: 4px 4px 0 var(--pink);
-  cursor: var(--point, pointer);
-}
-
-.amp-knob {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  right: 8px;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  background: #e8e8e8;
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-  cursor: var(--point, pointer);
-}
-
-.amp-knob span {
-  position: absolute;
-  top: 1px;
-  left: calc(50% - 1.5px);
-  width: 3px;
-  height: 7px;
-  background: var(--ink);
-  transform-origin: 50% 7px;
-}
-
-.amp-volume {
-  position: absolute;
-  top: 2px;
-  right: 34px;
-  font-family: var(--font-marker);
-  font-size: 0.75rem;
-  color: var(--ink);
-  text-shadow: 1px 1px 0 #fff;
-}
-
 .lighters {
   position: fixed;
   inset: 0;
@@ -1220,6 +1165,9 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
 }
 
 .lighter-you {
+  translate: -50% -46px;
+  transform-origin: 50% 74px;
+  scale: 0.42;
   animation: lighter-sway 3.2s ease-in-out infinite alternate;
   --sway: 4deg;
 }
@@ -1237,7 +1185,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
 .hand-lighter {
   position: absolute;
   top: 8px;
-  left: 50%;
+  left: calc(50% + 9px);
   width: 20px;
   height: 58px;
   translate: -50% 0;
@@ -1261,6 +1209,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   top: 38px;
   left: 50%;
   translate: -50% 0;
+  rotate: -90deg;
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   font-size: 72px;
   line-height: 1;
@@ -1288,7 +1237,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
 .lighter-flame {
   position: absolute;
   bottom: calc(100% - 8px);
-  left: 50%;
+  left: calc(50% + 9px);
   width: 18px;
   height: 34px;
   translate: -50% 0;
@@ -1325,17 +1274,6 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   from {
     opacity: 0;
   }
-}
-
-html.eleven main,
-html.eleven .site-header {
-  animation: earthquake 0.09s infinite;
-  filter: saturate(2.2) contrast(1.15);
-}
-
-html.eleven main h1,
-html.eleven main h2 {
-  scale: 1.12;
 }
 
 .sober-toggle {

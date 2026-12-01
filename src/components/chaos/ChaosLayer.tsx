@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useSyncExternalStore, type Dispatch, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
-import { Amp } from "./Amp";
 import { eggMessages, findEgg, registerEggText, sayEgg, toast, TOAST_EVENT, type EggText } from "./eggs";
 import { useEmojiCursors } from "./cursors";
 import { Lighter } from "./Lighter";
@@ -60,7 +59,6 @@ export function ChaosLayer({ labels, eggs }: { labels: ChaosLabels; eggs: EggTex
           </div>
         ))}
       </div>
-      <Amp />
       <Lighter />
       {labels.mosh ? (
         <button type="button" className="mosh-button" onClick={moshPit}>

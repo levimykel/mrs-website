@@ -17,7 +17,6 @@ export const EGG_IDS = [
   "lighter",
   "cookiejar",
   "print",
-  "eleven",
 ] as const;
 
 export type EggId = (typeof EGG_IDS)[number];
