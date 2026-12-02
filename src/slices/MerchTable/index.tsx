@@ -25,7 +25,11 @@ export default function MerchTable({ slice }: MerchTableProps) {
             <li key={i} className="merch-item" style={{ "--rot": `${wobble(i + 47, 5)}deg` }}>
               <div className="merch-photo">
                 <PrismicNextImage field={item.image} className="shaky-img" fallbackAlt="" />
-                {item.price !== null ? <span className="price-tag">{item.price}€</span> : null}
+                {item.price !== null ? (
+                  <span className="price-tag" style={{ "--chars": `${item.price}€`.length }}>
+                    {item.price}€
+                  </span>
+                ) : null}
               </div>
               <h3>{item.name || "Mystery item"}</h3>
               {item.description ? <p>{item.description}</p> : null}

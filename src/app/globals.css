@@ -956,7 +956,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   width: 4.2rem;
   height: 4.2rem;
   font-family: var(--font-shade);
-  font-size: 1.1rem;
+  font-size: min(1.1rem, calc(3.6rem / var(--chars, 3)));
   background: var(--yellow);
   border: 3px solid var(--ink);
   border-radius: 50%;
