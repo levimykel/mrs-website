@@ -13,6 +13,10 @@ type Showing = Shout & { id: number; side: "left" | "right" };
 const FIRST_SHOUT_MS = 30_000;
 const SHOUT_MS = 5_500;
 
+function pickOne<T>(items: T[]) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
 export function Shouts({ shouts }: { shouts: Shout[] }) {
   const [showing, setShowing] = useState<Showing | null>(null);
   const nextId = useRef(0);
@@ -23,8 +27,12 @@ export function Shouts({ shouts }: { shouts: Shout[] }) {
     let nextTimer = 0;
 
     const show = (name?: string) => {
-      const pool = shouts.filter((s) => !name || s.name.toLowerCase() === name.toLowerCase());
-      const picked = (pool.length > 0 ? pool : shouts)[Math.floor(Math.random() * (pool.length || shouts.length))];
+      const named = name ? shouts.filter((s) => s.name.toLowerCase() === name.toLowerCase()) : [];
+      const pool = named.length > 0 ? named : shouts;
+      const person = pickOne([...new Set(pool.map((s) => s.name))]);
+      const theirs = pool.filter((s) => s.name === person);
+      const photo = pickOne([...new Set(theirs.map((s) => s.image.url))]);
+      const picked = pickOne(theirs.filter((s) => s.image.url === photo));
       if (!picked) return;
       window.clearTimeout(hideTimer);
       setShowing({ ...picked, id: nextId.current++, side: Math.random() > 0.5 ? "left" : "right" });
