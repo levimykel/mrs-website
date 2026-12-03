@@ -59,7 +59,6 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${siteTitle}`,
     },
     description: settings?.data.meta_description || undefined,
-    icons: { icon: "/mrs-logo.jpg" },
   };
 }
 
