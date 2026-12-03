@@ -5,7 +5,15 @@ import { createPortal } from "react-dom";
 import { eggMessages, findEgg, registerEggText, sayEgg, toast, TOAST_EVENT, type EggText } from "./eggs";
 import { useEmojiCursors } from "./cursors";
 import { Lighter } from "./Lighter";
-import { playBassDrop, playBurp, playDesertRiff, playDrumFill, playFeedbackScreech, playPowerChord } from "./sounds";
+import {
+  isMuted,
+  playBassDrop,
+  playBurp,
+  playDesertRiff,
+  playDrumFill,
+  playFeedbackScreech,
+  playPowerChord,
+} from "./sounds";
 
 const DRUNK_PINTS = 4;
 const DRUNK_MS = 45_000;
@@ -384,7 +392,7 @@ export function frescoYBueno() {
 
 function playSong(song: string, ms: number) {
   const audio = document.querySelector<HTMLAudioElement>(`audio[data-song="${song}"]`);
-  if (!audio) return () => {};
+  if (!audio || isMuted()) return () => {};
   audio.currentTime = 0;
   void audio.play().catch(() => {});
   const timer = window.setTimeout(() => audio.pause(), ms);

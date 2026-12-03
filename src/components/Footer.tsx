@@ -5,6 +5,7 @@ import type { SettingsDocument } from "../../prismicio-types";
 import { splitHidden } from "@/lib/hidden";
 import { EggCounter } from "./chaos/EggCounter";
 import { AiDisclaimer } from "./chaos/FooterJokes";
+import { SoundToggle } from "./chaos/SoundToggle";
 import { withCool } from "./CoolAndGood";
 import { VisitorCounter } from "./chaos/VisitorCounter";
 
@@ -28,6 +29,7 @@ export function Footer({ settings }: { settings: SettingsDocument | null }) {
       ) : null}
       <VisitorCounter label={data?.visitor_label ?? ""} />
       <EggCounter label={data?.egg_counter_label ?? ""} />
+      <SoundToggle onLabel={data?.sound_on_label ?? ""} offLabel={data?.sound_off_label ?? ""} />
       {data?.netscape ? <p className="netscape">{data.netscape}</p> : null}
       {data?.hint ? <p className="hint">{data.hint}</p> : null}
     </footer>

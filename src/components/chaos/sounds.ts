@@ -1,7 +1,38 @@
 let yeaaapAudio: HTMLAudioElement | null = null;
-let audioContext: AudioContext | null = null;
+let audio: { ctx: AudioContext; out: GainNode } | null = null;
+
+const MUTED_KEY = "mrs:muted";
+const mutedListeners = new Set<() => void>();
+let muted: boolean | undefined;
+
+export function isMuted() {
+  try {
+    muted ??= localStorage.getItem(MUTED_KEY) === "true";
+    return muted;
+  } catch {
+    return false;
+  }
+}
+
+export function setMuted(next: boolean) {
+  muted = next;
+  try {
+    localStorage.setItem(MUTED_KEY, String(next));
+  } catch {}
+  if (audio) audio.out.gain.value = next ? 0 : 1;
+  if (next) yeaaapAudio?.pause();
+  for (const listener of mutedListeners) listener();
+}
+
+export function subscribeMuted(listener: () => void) {
+  mutedListeners.add(listener);
+  return () => {
+    mutedListeners.delete(listener);
+  };
+}
 
 export function playYeaaap({ pitch = 1 }: { pitch?: number } = {}) {
+  if (isMuted()) return;
   yeaaapAudio ??= new Audio("/audio/yeaaap.mp3");
   const audio = yeaaapAudio.paused ? yeaaapAudio : new Audio(yeaaapAudio.src);
   audio.currentTime = 0;
@@ -15,9 +46,15 @@ export function randomPitch() {
 }
 
 function getContext() {
-  audioContext ??= new AudioContext();
-  if (audioContext.state === "suspended") void audioContext.resume();
-  return audioContext;
+  if (!audio) {
+    const ctx = new AudioContext();
+    const out = ctx.createGain();
+    out.gain.value = isMuted() ? 0 : 1;
+    out.connect(ctx.destination);
+    audio = { ctx, out };
+  }
+  if (audio.ctx.state === "suspended") void audio.ctx.resume();
+  return audio;
 }
 
 const E2 = 82.41;
@@ -44,7 +81,7 @@ function distortionCurve(drive: number) {
   return curve;
 }
 
-function amp(ctx: AudioContext, { drive = 60, volume = 0.22 } = {}) {
+function amp(ctx: AudioContext, speaker: AudioNode, { drive = 60, volume = 0.22 } = {}) {
   const input = ctx.createGain();
   input.gain.value = 3;
   const shaper = ctx.createWaveShaper();
@@ -64,7 +101,7 @@ function amp(ctx: AudioContext, { drive = 60, volume = 0.22 } = {}) {
   cabinet.Q.value = 0.9;
   const output = ctx.createGain();
   output.gain.value = volume;
-  input.connect(shaper).connect(lowCut).connect(mids).connect(cabinet).connect(output).connect(ctx.destination);
+  input.connect(shaper).connect(lowCut).connect(mids).connect(cabinet).connect(output).connect(speaker);
   return { input, output };
 }
 
@@ -80,8 +117,8 @@ function strum(ctx: AudioContext, destination: AudioNode, start: number, seconds
 const NOTE = { A2: 110, E2: 82.41, G2: 98, Bb2: 116.54 };
 
 function playRiff(riff: [keyof typeof NOTE, number][], beat: number) {
-  const ctx = getContext();
-  const { input, output } = amp(ctx, { drive: 90 });
+  const { ctx, out } = getContext();
+  const { input, output } = amp(ctx, out, { drive: 90 });
   const start = ctx.currentTime;
   let at = start;
   for (const [note, beats] of riff) {
@@ -115,8 +152,8 @@ export function playDesertRiff() {
 }
 
 export function playPowerChord(seconds = 1.8) {
-  const ctx = getContext();
-  const { input, output } = amp(ctx);
+  const { ctx, out } = getContext();
+  const { input, output } = amp(ctx, out);
   const now = ctx.currentTime;
   strum(ctx, input, now, seconds);
   output.gain.setValueAtTime(0.22, now + seconds - 0.3);
@@ -124,8 +161,8 @@ export function playPowerChord(seconds = 1.8) {
 }
 
 export function playFeedbackScreech(seconds = 3.2) {
-  const ctx = getContext();
-  const { input, output } = amp(ctx, { drive: 120 });
+  const { ctx, out } = getContext();
+  const { input, output } = amp(ctx, out, { drive: 120 });
   const now = ctx.currentTime;
   strum(ctx, input, now, seconds);
 
@@ -158,8 +195,8 @@ export function playFeedbackScreech(seconds = 3.2) {
 }
 
 export function playBassDrop() {
-  const ctx = getContext();
-  const { input, output } = amp(ctx, { drive: 8, volume: 0.5 });
+  const { ctx, out } = getContext();
+  const { input, output } = amp(ctx, out, { drive: 8, volume: 0.5 });
   const now = ctx.currentTime;
   const source = ctx.createBufferSource();
   source.buffer = pluck(ctx, E2 / 2, 2.5);
@@ -171,24 +208,24 @@ export function playBassDrop() {
 }
 
 export function playDrumFill(hits: number[]) {
-  const ctx = getContext();
+  const { ctx, out } = getContext();
   const now = ctx.currentTime;
-  hits.forEach((at, i) => (i % 2 === 0 ? kick(ctx, now + at) : snare(ctx, now + at)));
+  hits.forEach((at, i) => (i % 2 === 0 ? kick(ctx, out, now + at) : snare(ctx, out, now + at)));
 }
 
-function kick(ctx: AudioContext, at: number) {
+function kick(ctx: AudioContext, speaker: AudioNode, at: number) {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.frequency.setValueAtTime(150, at);
   osc.frequency.exponentialRampToValueAtTime(45, at + 0.12);
   gain.gain.setValueAtTime(0.8, at);
   gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.3);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(speaker);
   osc.start(at);
   osc.stop(at + 0.3);
 }
 
-function snare(ctx: AudioContext, at: number) {
+function snare(ctx: AudioContext, speaker: AudioNode, at: number) {
   const length = Math.floor(ctx.sampleRate * 0.2);
   const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
   const data = buffer.getChannelData(0);
@@ -201,12 +238,12 @@ function snare(ctx: AudioContext, at: number) {
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0.5, at);
   gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.18);
-  noise.connect(band).connect(gain).connect(ctx.destination);
+  noise.connect(band).connect(gain).connect(speaker);
   noise.start(at);
 }
 
 export function playBurp() {
-  const ctx = getContext();
+  const { ctx, out } = getContext();
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -217,7 +254,7 @@ export function playBurp() {
   }
   gain.gain.setValueAtTime(0.3, now);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(out);
   osc.start(now);
   osc.stop(now + 0.7);
 }

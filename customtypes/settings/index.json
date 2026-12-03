@@ -195,6 +195,18 @@
         },
         "type": "Text"
       },
+      "sound_on_label": {
+        "config": {
+          "label": "Sound toggle (sound on)"
+        },
+        "type": "Text"
+      },
+      "sound_off_label": {
+        "config": {
+          "label": "Sound toggle (sound off)"
+        },
+        "type": "Text"
+      },
       "netscape": {
         "config": {
           "label": "Netscape line"

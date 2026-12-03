@@ -918,6 +918,28 @@ interface SettingsDocumentData {
 	egg_counter_label: prismic.KeyTextField;
 	
 	/**
+	 * Sound toggle (sound on) field in *Settings*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.sound_on_label
+	 * - **Tab**: Footer
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	sound_on_label: prismic.KeyTextField;
+	
+	/**
+	 * Sound toggle (sound off) field in *Settings*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.sound_off_label
+	 * - **Tab**: Footer
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	sound_off_label: prismic.KeyTextField;
+	
+	/**
 	 * Netscape line field in *Settings*
 	 *
 	 * - **Field Type**: Text
