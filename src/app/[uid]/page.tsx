@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
-import { cacheTagPrismicPages, getPreviewRef } from "@prismicio/next";
+import { getPreviewRef } from "@prismicio/next";
 import { createClient } from "@/prismicio";
+import { PRISMIC_CACHE_TAG } from "@/lib/data";
 import { components } from "@/slices";
 
 export default function Page({ params }: PageProps<"/[uid]">) {
@@ -43,8 +44,8 @@ export async function generateStaticParams() {
 async function getPage(uid: string, ref?: string) {
 	"use cache";
 	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
 	const client = createClient();
 	const page = await client.getByUID("page", uid, { ref }).catch(() => notFound());
-	cacheTagPrismicPages([page]);
 	return page;
 }

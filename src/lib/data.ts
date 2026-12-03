@@ -1,52 +1,51 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
-import { cacheTagPrismicPages } from "@prismicio/next";
 import { createClient } from "@/prismicio";
+
+export const PRISMIC_CACHE_TAG = "prismic";
 
 export async function getSettings(ref?: string) {
   "use cache";
   cacheLife("max");
-  const client = createClient();
-  const settings = await client.getSingle("settings", { ref }).catch(() => null);
-  if (settings) cacheTagPrismicPages([settings]);
-  return settings;
+  cacheTag(PRISMIC_CACHE_TAG);
+  return createClient()
+    .getSingle("settings", { ref })
+    .catch(() => null);
 }
 
 export async function getEasterEggs(ref?: string) {
   "use cache";
   cacheLife("max");
-  const client = createClient();
-  const eggs = await client.getSingle("easter_eggs", { ref }).catch(() => null);
-  if (eggs) cacheTagPrismicPages([eggs]);
-  return eggs;
+  cacheTag(PRISMIC_CACHE_TAG);
+  return createClient()
+    .getSingle("easter_eggs", { ref })
+    .catch(() => null);
 }
 
 export async function getHomepage(ref?: string) {
   "use cache";
   cacheLife("max");
-  const client = createClient();
-  const page = await client.getSingle("homepage", { ref }).catch(() => notFound());
-  cacheTagPrismicPages([page]);
-  return page;
+  cacheTag(PRISMIC_CACHE_TAG);
+  return createClient()
+    .getSingle("homepage", { ref })
+    .catch(() => notFound());
 }
 
 export async function getGigs(ref?: string) {
   "use cache";
   cacheLife("max");
-  const client = createClient();
-  const gigs = await client.getAllByType("gig", {
+  cacheTag(PRISMIC_CACHE_TAG);
+  return createClient().getAllByType("gig", {
     ref,
     orderings: [{ field: "my.gig.date", direction: "desc" }],
   });
-  cacheTagPrismicPages(gigs);
-  return gigs;
 }
 
 export async function getGig(uid: string, ref?: string) {
   "use cache";
   cacheLife("max");
-  const client = createClient();
-  const gig = await client.getByUID("gig", uid, { ref }).catch(() => notFound());
-  cacheTagPrismicPages([gig]);
-  return gig;
+  cacheTag(PRISMIC_CACHE_TAG);
+  return createClient()
+    .getByUID("gig", uid, { ref })
+    .catch(() => notFound());
 }
