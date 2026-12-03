@@ -643,6 +643,7 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   margin-top: 2rem;
   border: 6px solid currentColor;
   filter: hue-rotate(180deg) saturate(2);
+  pointer-events: none;
 }
 
 @media (max-width: 720px) {

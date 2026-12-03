@@ -33,7 +33,7 @@ export default function TheBar({ slice }: TheBarProps) {
           ) : null}
         </div>
       </div>
-      {mapSrc ? <iframe className="bar-map" title="Map to the bar" src={mapSrc} loading="lazy" /> : null}
+      {mapSrc ? <iframe className="bar-map" title="Map to the bar" src={mapSrc} loading="lazy" tabIndex={-1} /> : null}
     </section>
   );
 }
