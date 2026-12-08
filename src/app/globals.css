@@ -1713,6 +1713,13 @@ html.drunk .site-header {
   filter: blur(1.2px) saturate(1.6);
 }
 
+@media (max-width: 720px) {
+  html.drunk main,
+  html.drunk .site-header {
+    animation: none;
+  }
+}
+
 html.sober *,
 html.sober *::before,
 html.sober *::after {
