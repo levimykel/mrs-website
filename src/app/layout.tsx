@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
+  Bungee,
   Bungee_Shade,
   Comic_Neue,
   Metal_Mania,
@@ -44,6 +45,11 @@ const shade = Bungee_Shade({
   subsets: ["latin"],
   variable: "--font-shade",
 });
+const block = Bungee({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-block",
+});
 const metal = Metal_Mania({
   weight: "400",
   subsets: ["latin"],
@@ -64,7 +70,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={[marker, typewriter, wetPaint, comic, shade, metal].map((f) => f.variable).join(" ")}>
+    <html
+      lang="en"
+      className={[marker, typewriter, wetPaint, comic, shade, block, metal].map((f) => f.variable).join(" ")}
+    >
       <body>
         <Suspense fallback={<div className="site-header-fallback">MRS</div>}>
           <SettingsHeader />
