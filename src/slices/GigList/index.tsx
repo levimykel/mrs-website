@@ -34,10 +34,11 @@ export default async function GigList({ slice }: GigListProps) {
         <ol className="gigs">
           {gigs.map((gig) => {
             const date = asDate(gig.data.date);
+            const clipCount = gig.data.clips.length;
             const evidence =
-              gig.data.clips.length === 0 && slice.primary.evidence_label_no_clips
-                ? slice.primary.evidence_label_no_clips
-                : slice.primary.evidence_label;
+              (clipCount === 0 && slice.primary.evidence_label_no_clips) ||
+              (clipCount === 1 && slice.primary.evidence_label_one_clip) ||
+              slice.primary.evidence_label;
             return (
               <li key={gig.id} className={`gig gig-${(gig.data.status ?? "upcoming").split(" ")[0]}`}>
                 {isFilled.image(gig.data.poster) ? (
@@ -55,11 +56,11 @@ export default async function GigList({ slice }: GigListProps) {
                   </h3>
                   {gig.data.notes ? <p>{gig.data.notes}</p> : null}
                   <p className="gig-status">{gig.data.status}</p>
-                  {evidence && (gig.data.photos.length > 0 || gig.data.clips.length > 0) ? (
+                  {evidence && (gig.data.photos.length > 0 || clipCount > 0) ? (
                     <PrismicNextLink document={gig} className="gig-evidence">
                       {evidence
                         .replaceAll("{photos}", String(gig.data.photos.length))
-                        .replaceAll("{clips}", String(gig.data.clips.length))}
+                        .replaceAll("{clips}", String(clipCount))}
                     </PrismicNextLink>
                   ) : null}
                   {isFilled.link(gig.data.tickets) ? (

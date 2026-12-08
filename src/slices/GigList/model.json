@@ -53,6 +53,13 @@
             "label": "Photos link text when there are no clips"
           },
           "type": "Text"
+        },
+        "evidence_label_one_clip": {
+          "config": {
+            "label": "Photos link text when there is one clip",
+            "placeholder": "see the evidence ({photos} photos, 1 clip) →"
+          },
+          "type": "Text"
         }
       },
       "version": ""

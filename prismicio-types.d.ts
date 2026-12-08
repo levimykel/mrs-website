@@ -1377,6 +1377,16 @@ export interface GigListSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	evidence_label_no_clips: prismic.KeyTextField;
+	
+	/**
+	 * Photos link text when there is one clip field in *Gig List → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: see the evidence ({photos} photos, 1 clip) →
+	 * - **API ID Path**: gig_list.default.primary.evidence_label_one_clip
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	evidence_label_one_clip: prismic.KeyTextField;
 }
 
 /**
