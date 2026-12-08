@@ -1718,6 +1718,10 @@ html.drunk .site-header {
   html.drunk .site-header {
     animation: none;
   }
+
+  .tilt-zone {
+    transform: none;
+  }
 }
 
 html.sober *,
