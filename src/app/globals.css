@@ -94,11 +94,13 @@ html.lit * {
   align-items: center;
   gap: 0.5rem 1.5rem;
   padding: 0.5rem 1rem;
+  transition: padding 0.2s;
 }
 
 .logo {
   display: block;
   width: clamp(64px, 9vw, 96px);
+  transition: width 0.2s;
   touch-action: none;
   transform-origin: 50% 0;
   animation: logo-swing 3.2s ease-in-out infinite;
@@ -151,6 +153,33 @@ html.lit * {
   display: inline-block;
   transform: scale(1.6) skew(-12deg);
   color: var(--yellow);
+}
+
+html.header-compact .header-row {
+  flex-wrap: nowrap;
+  padding: 0.25rem 1rem;
+}
+
+html.header-compact .logo {
+  width: 44px;
+}
+
+html.header-compact .logo img {
+  border-width: 2px;
+  box-shadow:
+    2px 2px 0 var(--pink),
+    -2px -2px 0 var(--cyan);
+}
+
+html.header-compact .tagline,
+html.header-compact .header-sign-off {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  html.header-compact .language-controls {
+    display: none;
+  }
 }
 
 .marquee {

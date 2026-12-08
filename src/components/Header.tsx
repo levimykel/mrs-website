@@ -1,6 +1,7 @@
 import { isFilled } from "@prismicio/client";
 import { PrismicNextLink } from "@prismicio/next";
 import type { SettingsDocument } from "../../prismicio-types";
+import { HeaderShrink } from "./HeaderShrink";
 import { Logo } from "./Logo";
 import { withCool } from "./CoolAndGood";
 import { EggTrigger } from "./chaos/EggTrigger";
@@ -21,6 +22,7 @@ export function Header({ settings }: { settings: SettingsDocument | null }) {
 
   return (
     <header className="site-header">
+      <HeaderShrink />
       <div className="header-row">
         <Logo title={title} image={settings?.data.logo} />
         {settings?.data.tagline ? (
