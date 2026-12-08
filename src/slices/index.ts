@@ -8,6 +8,7 @@ import InstagramPosts from "./InstagramPosts";
 import Manifesto from "./Manifesto";
 import MerchTable from "./MerchTable";
 import Music from "./Music";
+import NextShow from "./NextShow";
 import PhotoGallery from "./PhotoGallery";
 import SlopGallery from "./SlopGallery";
 import TheBar from "./TheBar";
@@ -23,6 +24,7 @@ export const components = {
 	manifesto: Manifesto,
 	merch_table: MerchTable,
 	music: Music,
+	next_show: NextShow,
 	photo_gallery: PhotoGallery,
 	slop_gallery: SlopGallery,
 	the_bar: TheBar,

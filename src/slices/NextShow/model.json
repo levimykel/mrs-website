@@ -1,0 +1,66 @@
+{
+  "id": "next_show",
+  "name": "Next Show",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "placeholder": "Next show"
+          },
+          "type": "Text"
+        },
+        "countdown_text": {
+          "config": {
+            "label": "Countdown (use {days})",
+            "placeholder": "{days} days to go"
+          },
+          "type": "Text"
+        },
+        "tomorrow_text": {
+          "config": {
+            "label": "Countdown when the show is tomorrow",
+            "placeholder": "Tomorrow!"
+          },
+          "type": "Text"
+        },
+        "today_text": {
+          "config": {
+            "label": "Countdown when the show is today",
+            "placeholder": "TONIGHT"
+          },
+          "type": "Text"
+        },
+        "details_label": {
+          "config": {
+            "label": "Show page link text",
+            "placeholder": "The details →"
+          },
+          "type": "Text"
+        },
+        "tickets_label": {
+          "config": {
+            "label": "Tickets button text (falls back to the gig's link text)",
+            "placeholder": "Tickets / info"
+          },
+          "type": "Text"
+        },
+        "empty_text": {
+          "config": {
+            "label": "Text when no show is booked (leave empty to hide the section)",
+            "placeholder": "No show booked. We're at the bar."
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

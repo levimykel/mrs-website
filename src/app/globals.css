@@ -567,6 +567,112 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   font-size: 1.5rem;
 }
 
+/* ---------- Next show ---------- */
+
+.next-show {
+  display: grid;
+  justify-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 5vw, 4rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.next-show-stamp {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -0.9rem;
+  padding: 0.2rem 1rem;
+  font-family: var(--font-metal);
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  text-transform: uppercase;
+  background: var(--pink);
+  color: var(--paper);
+  border: 3px solid var(--ink);
+  transform: rotate(-4deg);
+}
+
+.next-show-ticket {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 760px;
+  padding: 2rem;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 4px dashed var(--ink);
+  box-shadow: 10px 10px 0 var(--pink);
+  transform: rotate(1.2deg);
+}
+
+.next-show-ticket:not(:has(.next-show-poster)) {
+  grid-template-columns: 1fr;
+}
+
+.next-show-poster {
+  width: 140px;
+  height: auto;
+  border: 3px solid var(--ink);
+  transform: rotate(-3deg);
+}
+
+.next-show-countdown {
+  font-family: var(--font-wet);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1;
+  color: var(--pink);
+  text-shadow: 3px 3px 0 var(--ink);
+  animation: shake-mild 1.6s ease-in-out infinite;
+}
+
+.next-show h3 {
+  margin-top: 0.5rem;
+  font-family: var(--font-marker);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.next-show h3 a {
+  color: inherit;
+}
+
+.next-show-when {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-shade);
+}
+
+.next-show-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+}
+
+.next-show-details {
+  margin-top: 1rem;
+  font-family: var(--font-marker);
+  color: var(--ink);
+  text-decoration: underline wavy var(--pink);
+}
+
+.next-show-empty {
+  max-width: 760px;
+  padding: 1.5rem 2rem;
+  font-family: var(--font-marker);
+  font-size: 1.5rem;
+  background: var(--yellow);
+  border: 4px dashed var(--ink);
+}
+
+@media (max-width: 640px) {
+  .next-show-ticket {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+
+  .next-show-poster {
+    width: 110px;
+  }
+}
+
 /* ---------- Yeaaap button ---------- */
 
 .yeaaap {

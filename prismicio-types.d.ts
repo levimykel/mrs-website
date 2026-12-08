@@ -482,7 +482,7 @@ interface GigDocumentData {
  */
 export type GigDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<GigDocumentData>, "gig", Lang>;
 
-type HomepageDocumentDataSlicesSlice = ChaosHeroSlice | BandMembersSlice | BeerCellarSlice | GigListSlice | YeaaapButtonSlice | TheBarSlice | VideoSlice | ManifestoSlice | SlopGallerySlice | MusicSlice | MerchTableSlice | PhotoGallerySlice | InstagramPostsSlice
+type HomepageDocumentDataSlicesSlice = ChaosHeroSlice | BandMembersSlice | BeerCellarSlice | GigListSlice | YeaaapButtonSlice | TheBarSlice | VideoSlice | ManifestoSlice | SlopGallerySlice | MusicSlice | MerchTableSlice | PhotoGallerySlice | InstagramPostsSlice | NextShowSlice
 
 /**
  * Content for Homepage documents
@@ -542,7 +542,7 @@ interface HomepageDocumentData {
  */
 export type HomepageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomepageDocumentData>, "homepage", Lang>;
 
-type PageDocumentDataSlicesSlice = ChaosHeroSlice | BandMembersSlice | BeerCellarSlice | GigListSlice | YeaaapButtonSlice | TheBarSlice | VideoSlice | ManifestoSlice | SlopGallerySlice | MusicSlice | MerchTableSlice | PhotoGallerySlice | InstagramPostsSlice
+type PageDocumentDataSlicesSlice = ChaosHeroSlice | BandMembersSlice | BeerCellarSlice | GigListSlice | YeaaapButtonSlice | TheBarSlice | VideoSlice | ManifestoSlice | SlopGallerySlice | MusicSlice | MerchTableSlice | PhotoGallerySlice | InstagramPostsSlice | NextShowSlice
 
 /**
  * Content for Page documents
@@ -1852,6 +1852,104 @@ type MusicSliceVariation = MusicSliceDefault
 export type MusicSlice = prismic.SharedSlice<"music", MusicSliceVariation>;
 
 /**
+ * Primary content in *Next Show → Default → Primary*
+ */
+export interface NextShowSliceDefaultPrimary {
+	/**
+	 * Heading field in *Next Show → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Next show
+	 * - **API ID Path**: next_show.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Countdown (use {days}) field in *Next Show → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: {days} days to go
+	 * - **API ID Path**: next_show.default.primary.countdown_text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	countdown_text: prismic.KeyTextField;
+	
+	/**
+	 * Countdown when the show is tomorrow field in *Next Show → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Tomorrow!
+	 * - **API ID Path**: next_show.default.primary.tomorrow_text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tomorrow_text: prismic.KeyTextField;
+	
+	/**
+	 * Countdown when the show is today field in *Next Show → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: TONIGHT
+	 * - **API ID Path**: next_show.default.primary.today_text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	today_text: prismic.KeyTextField;
+	
+	/**
+	 * Show page link text field in *Next Show → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: The details →
+	 * - **API ID Path**: next_show.default.primary.details_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	details_label: prismic.KeyTextField;
+	
+	/**
+	 * Tickets button text (falls back to the gig's link text) field in *Next Show → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Tickets / info
+	 * - **API ID Path**: next_show.default.primary.tickets_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tickets_label: prismic.KeyTextField;
+	
+	/**
+	 * Text when no show is booked (leave empty to hide the section) field in *Next Show → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: No show booked. We're at the bar.
+	 * - **API ID Path**: next_show.default.primary.empty_text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	empty_text: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for Next Show Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type NextShowSliceDefault = prismic.SharedSliceVariation<"default", Simplify<NextShowSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Next Show*
+ */
+type NextShowSliceVariation = NextShowSliceDefault
+
+/**
+ * Next Show Shared Slice
+ *
+ * - **API ID**: `next_show`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type NextShowSlice = prismic.SharedSlice<"next_show", NextShowSliceVariation>;
+
+/**
  * Item in *Photo Gallery → Default → Primary → Photos*
  */
 export interface PhotoGallerySliceDefaultPrimaryPhotosItem {
@@ -2288,6 +2386,10 @@ declare module "@prismicio/client" {
 			MusicSliceDefaultPrimary,
 			MusicSliceVariation,
 			MusicSliceDefault,
+			NextShowSlice,
+			NextShowSliceDefaultPrimary,
+			NextShowSliceVariation,
+			NextShowSliceDefault,
 			PhotoGallerySlice,
 			PhotoGallerySliceDefaultPrimaryPhotosItem,
 			PhotoGallerySliceDefaultPrimary,

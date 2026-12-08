@@ -50,6 +50,9 @@
             },
             "instagram_posts": {
               "type": "SharedSlice"
+            },
+            "next_show": {
+              "type": "SharedSlice"
             }
           }
         },

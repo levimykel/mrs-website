@@ -2,18 +2,9 @@ import { asDate, isFilled, type Content } from "@prismicio/client";
 import { PrismicNextImage, PrismicNextLink, getPreviewRef } from "@prismicio/next";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import { getGigs } from "@/lib/data";
+import { gigDateFormat } from "@/lib/dates";
 
 export type GigListProps = SliceComponentProps<Content.GigListSlice>;
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Europe/Paris",
-});
 
 export default async function GigList({ slice }: GigListProps) {
   const gigs = await getGigs(await getPreviewRef());
@@ -49,7 +40,7 @@ export default async function GigList({ slice }: GigListProps) {
                   <div className="gig-poster gig-poster-missing">{slice.primary.missing_poster_text}</div>
                 )}
                 <div>
-                  <p className="gig-date">{date ? dateFormat.format(date) : slice.primary.missing_date_text}</p>
+                  <p className="gig-date">{date ? gigDateFormat.format(date) : slice.primary.missing_date_text}</p>
                   <h3>
                     <PrismicNextLink document={gig}>{gig.data.venue}</PrismicNextLink>
                     {gig.data.city ? <span className="gig-city"> — {gig.data.city}</span> : null}
