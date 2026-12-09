@@ -10,9 +10,11 @@ import {
   playBassDrop,
   playBurp,
   playDrumFill,
+  playClip,
   playFeedbackScreech,
   playPowerChord,
   playSiteSound,
+  playYeaaap,
   registerSiteSounds,
   type ClipSound,
   type SiteSounds,
@@ -254,7 +256,8 @@ export function gravityFails() {
   const root = document.documentElement;
   if (root.classList.contains("moshing")) return;
   root.classList.add("moshing");
-  if (!playEggSound("countin")) playPowerChord();
+  const sound = playEggSound("countin");
+  if (!sound) playPowerChord();
   findEgg("countin");
   sayEgg("countin");
 
@@ -286,24 +289,30 @@ export function gravityFails() {
     );
   });
 
-  window.setTimeout(() => {
-    for (const animation of animations) {
-      animation.playbackRate = 2;
-      animation.reverse();
-    }
+  void clipMs(sound, 6200).then((ms) =>
     window.setTimeout(() => {
-      for (const animation of animations) animation.cancel();
-      root.classList.remove("moshing");
-    }, 1200);
-  }, 5000);
+      for (const animation of animations) {
+        animation.playbackRate = 2;
+        animation.reverse();
+      }
+      window.setTimeout(() => {
+        for (const animation of animations) animation.cancel();
+        root.classList.remove("moshing");
+      }, 1200);
+    }, ms - 1200),
+  );
 }
 
-function flash() {
+const FLASH_MS = 1400;
+
+function flash(ms: number) {
   const el = document.createElement("div");
   el.className = "feedback-flash";
   el.textContent = "MRS";
+  const flickers = Math.max(1, Math.round(ms / FLASH_MS));
+  el.style.animationIterationCount = String(flickers);
   document.body.appendChild(el);
-  window.setTimeout(() => el.remove(), 1400);
+  window.setTimeout(() => el.remove(), flickers * FLASH_MS);
 }
 
 export function toggleSlop() {
@@ -416,8 +425,9 @@ function clipMs(sound: ClipSound | null, silentMs: number) {
 }
 
 export function feedback() {
-  if (!playEggSound("mrs")) playFeedbackScreech();
-  flash();
+  const sound = playEggSound("mrs");
+  if (!sound) playFeedbackScreech();
+  void clipMs(sound, 1400).then(flash);
   findEgg("mrs");
 }
 
@@ -459,6 +469,14 @@ export function shout(name?: string) {
   window.dispatchEvent(new CustomEvent(SHOUT_EVENT, { detail: name }));
 }
 
+let introduction: ClipSound | null = null;
+
+export function introduce(name: string, sound: string) {
+  shout(name);
+  introduction?.stop(0.2);
+  introduction = sound ? playClip(sound) : null;
+}
+
 let pints = 0;
 
 export function pourPint() {
@@ -487,17 +505,20 @@ export function pourPint() {
 
 export function bassDrop() {
   findEgg("martin");
-  if (!playEggSound("martin")) playBassDrop();
+  const sound = playEggSound("martin");
+  if (!sound) playBassDrop();
   sayEgg("martin");
-  document.body.animate(
-    [
-      { transform: "none" },
-      { transform: "translateY(18px) scaleY(0.97)", offset: 0.15 },
-      { transform: "translateY(-6px)", offset: 0.3 },
-      { transform: "translateY(10px) scaleY(0.98)", offset: 0.5 },
-      { transform: "none" },
-    ],
-    { duration: 2200, easing: "ease-out" },
+  void clipMs(sound, 2200).then((ms) =>
+    document.body.animate(
+      [
+        { transform: "none" },
+        { transform: "translateY(18px) scaleY(0.97)", offset: 0.15 },
+        { transform: "translateY(-6px)", offset: 0.3 },
+        { transform: "translateY(10px) scaleY(0.98)", offset: 0.5 },
+        { transform: "none" },
+      ],
+      { duration: ms, easing: "ease-out" },
+    ),
   );
 }
 
@@ -521,6 +542,52 @@ export function drumFill() {
       );
     }, at * 1000);
   }
+}
+
+export function yeaaapStretch() {
+  findEgg("nick");
+  sayEgg("nick");
+  const sound = playEggSound("nick");
+  if (!sound) playYeaaap();
+  void clipMs(sound, 7400).then((ms) =>
+    document
+      .querySelector("main")
+      ?.animate(
+        [
+          { transform: "none" },
+          { transform: "scaleX(1.12) scaleY(0.94)", offset: 0.15 },
+          { transform: "scaleX(1.2) scaleY(0.9)", offset: 0.85 },
+          { transform: "none" },
+        ],
+        { duration: ms, easing: "ease-in-out" },
+      ),
+  );
+}
+
+export function guitarSolo() {
+  findEgg("levi");
+  sayEgg("levi");
+  const sound = playEggSound("levi");
+  if (!sound) playPowerChord();
+  void clipMs(sound, 2500).then((ms) => {
+    for (const [i, heading] of document.querySelectorAll<HTMLElement>("main h1, main h2, main h3").entries()) {
+      heading.animate(
+        [
+          { transform: "none", filter: "none" },
+          {
+            transform: `rotate(${i % 2 === 0 ? -6 : 6}deg) scale(1.08)`,
+            filter: "hue-rotate(180deg) saturate(2)",
+          },
+          { transform: "none", filter: "hue-rotate(360deg)" },
+        ],
+        {
+          duration: 400,
+          iterations: Math.max(1, Math.round(ms / 400)),
+          delay: (i % 4) * 100,
+        },
+      );
+    }
+  });
 }
 
 function useDrunkAfterPints(setDrunk: (drunk: boolean) => void) {

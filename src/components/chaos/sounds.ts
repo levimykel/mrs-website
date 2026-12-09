@@ -47,13 +47,21 @@ const YEAAAP_MS = 7400;
 
 export function playYeaaap({ pitch = 1 }: { pitch?: number } = {}) {
   if (isMuted() || !siteSounds.yeaaap) return;
-  if (yeaaapAudio?.src !== siteSounds.yeaaap) yeaaapAudio = new Audio(siteSounds.yeaaap);
-  const audio = yeaaapAudio.paused ? yeaaapAudio : new Audio(yeaaapAudio.src);
+  if (yeaaapAudio?.src !== siteSounds.yeaaap) yeaaapAudio = corsAudio(siteSounds.yeaaap);
+  const audio = yeaaapAudio.paused ? yeaaapAudio : corsAudio(yeaaapAudio.src);
   audio.currentTime = 0;
   audio.playbackRate = pitch;
   audio.preservesPitch = false;
   void audio.play().catch(() => {});
   expectSound(YEAAAP_MS / pitch);
+}
+
+// Chrome caches a non-CORS copy that playClip's fetch() then fails on, and Nick's egg plays this same file.
+function corsAudio(url: string) {
+  const audio = new Audio();
+  audio.crossOrigin = "anonymous";
+  audio.src = url;
+  return audio;
 }
 
 export function randomPitch() {
@@ -341,7 +349,8 @@ function startClip(url: string, { loop, volume, isCheer }: { loop: boolean; volu
 
 // The short delay lets the egg's own sound, started right after findEgg, claim its slot first.
 export function cheerWhenQuiet() {
-  if (cheer || isMuted() || !siteSounds.cheer) return;
+  if ((cheer && !cheer.sound) || isMuted() || !siteSounds.cheer) return;
+  cheer?.sound?.stop(0.3);
   const queued: { sound: ClipSound | null } = { sound: null };
   const tryCheer = () => {
     const wait = msUntilQuiet();

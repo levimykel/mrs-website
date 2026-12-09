@@ -6,6 +6,8 @@ export const EGG_IDS = [
   "beer",
   "martin",
   "vincent",
+  "nick",
+  "levi",
   "slop",
   "desert",
   "fresco",

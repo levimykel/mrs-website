@@ -116,6 +116,17 @@ interface BandMemberDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
 	shake_level: prismic.SelectField<"mild" | "unhinged" | "earthquake", "filled">;
+	
+	/**
+	 * Sound when you click their photo field in *Band Member*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: band_member.sound
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	sound: prismic.LinkToMediaField<prismic.FieldState, never>;
 }
 
 /**
@@ -234,7 +245,7 @@ export interface EasterEggsDocumentDataEggsItem {
 	 * - **API ID Path**: easter_eggs.eggs[].egg
 	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
-	egg: prismic.SelectField<"countin" | "mrs" | "beer" | "martin" | "vincent" | "slop" | "desert" | "fresco" | "falling" | "toerack" | "yeaaap" | "drunk" | "away" | "logo" | "pick" | "lighter" | "cookiejar" | "print">;
+	egg: prismic.SelectField<"countin" | "mrs" | "beer" | "martin" | "vincent" | "nick" | "levi" | "slop" | "desert" | "fresco" | "falling" | "toerack" | "yeaaap" | "drunk" | "away" | "logo" | "pick" | "lighter" | "cookiejar" | "print">;
 	
 	/**
 	 * Name (shown when found) field in *Easter eggs → Easter eggs*
@@ -1094,7 +1105,7 @@ export interface BandMembersSliceDefaultPrimaryMembersItem {
 	 * - **API ID Path**: band_members.default.primary.members[].member
 	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
-	member: ContentRelationshipFieldWithData<[{"fields":["name","instrument","photo","bio","weird_fact","shake_level"],"id":"band_member"}]>;
+	member: ContentRelationshipFieldWithData<[{"fields":["name","instrument","photo","bio","weird_fact","shake_level","sound"],"id":"band_member"}]>;
 }
 
 /**

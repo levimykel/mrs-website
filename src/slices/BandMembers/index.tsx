@@ -20,7 +20,7 @@ export default function BandMembers({ slice }: BandMembersProps) {
       <div className="members">
         {members.map((member, i) => {
           if (!isFilled.contentRelationship(member) || !member.data) return null;
-          const { name, instrument, photo, bio, weird_fact, shake_level } = member.data;
+          const { name, instrument, photo, bio, weird_fact, shake_level, sound } = member.data;
           return (
             <article
               key={member.id}
@@ -28,7 +28,7 @@ export default function BandMembers({ slice }: BandMembersProps) {
               style={{ "--rot": `${wobble(i + 11, 4)}deg` }}
             >
               {isFilled.image(photo) ? (
-                <ShoutTrigger name={name ?? ""}>
+                <ShoutTrigger name={name ?? ""} sound={isFilled.linkToMedia(sound) ? (sound.url ?? "") : ""}>
                   <PrismicNextImage
                     field={photo}
                     className="shaky-img"

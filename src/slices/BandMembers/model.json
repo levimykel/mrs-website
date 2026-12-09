@@ -30,7 +30,8 @@
                         "photo",
                         "bio",
                         "weird_fact",
-                        "shake_level"
+                        "shake_level",
+                        "sound"
                       ],
                       "id": "band_member"
                     }
