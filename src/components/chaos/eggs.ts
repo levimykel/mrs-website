@@ -1,4 +1,4 @@
-import { cheerWhenQuiet } from "./sounds";
+import { cheerWhenQuiet, playClip } from "./sounds";
 
 export const EGG_IDS = [
   "countin",
@@ -25,7 +25,7 @@ export type EggId = (typeof EGG_IDS)[number];
 
 export const EGG_COUNT = EGG_IDS.length;
 
-export type EggText = { egg: EggId; name: string; messages: string[] };
+export type EggText = { egg: EggId; name: string; messages: string[]; sound: string };
 
 let eggText = new Map<EggId, EggText>();
 
@@ -35,6 +35,11 @@ export function registerEggText(eggs: EggText[]) {
 
 export function eggMessages(id: EggId) {
   return eggText.get(id)?.messages ?? [];
+}
+
+export function playEggSound(id: EggId, options?: { loop?: boolean; volume?: number }) {
+  const sound = eggText.get(id)?.sound;
+  return sound ? playClip(sound, options) : null;
 }
 
 export function sayEgg(id: EggId, index = 0) {

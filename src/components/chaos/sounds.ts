@@ -31,11 +31,23 @@ export function subscribeMuted(listener: () => void) {
   };
 }
 
+export type SiteSounds = { cheer: string; mosh: string; yeaaap: string };
+
+let siteSounds: SiteSounds = { cheer: "", mosh: "", yeaaap: "" };
+
+export function registerSiteSounds(sounds: SiteSounds) {
+  siteSounds = sounds;
+}
+
+export function playSiteSound(name: "mosh") {
+  return siteSounds[name] ? playClip(siteSounds[name]) : null;
+}
+
 const YEAAAP_MS = 7400;
 
 export function playYeaaap({ pitch = 1 }: { pitch?: number } = {}) {
-  if (isMuted()) return;
-  yeaaapAudio ??= new Audio("/audio/yeaaap.mp3");
+  if (isMuted() || !siteSounds.yeaaap) return;
+  if (yeaaapAudio?.src !== siteSounds.yeaaap) yeaaapAudio = new Audio(siteSounds.yeaaap);
   const audio = yeaaapAudio.paused ? yeaaapAudio : new Audio(yeaaapAudio.src);
   audio.currentTime = 0;
   audio.playbackRate = pitch;
@@ -230,17 +242,6 @@ export function playBurp() {
   osc.stop(now + 0.7);
 }
 
-export type Clip =
-  | "cheer"
-  | "cool-and-good"
-  | "crowd"
-  | "desert-rock-region"
-  | "falling-intro"
-  | "falling-mosh"
-  | "just-got-paid-end"
-  | "lost-art-riff"
-  | "toe-rack-chorus";
-
 export type ClipSound = {
   started: Promise<number>;
   setVolume: (volume: number, seconds: number) => void;
@@ -253,7 +254,7 @@ const CHEER_DELAY_MS = 250;
 const CHEER_VOLUME = 0.7;
 
 const playing = new Set<{ endsAt: number }>();
-const clips = new Map<Clip, Promise<AudioBuffer | null>>();
+const clips = new Map<string, Promise<AudioBuffer | null>>();
 let cheer: { sound: ClipSound | null } | null = null;
 
 export function expectSound(ms: number) {
@@ -276,52 +277,46 @@ function msUntilQuiet() {
   return quietAt - now;
 }
 
-function loadClip(ctx: AudioContext, clip: Clip) {
-  let buffer = clips.get(clip);
+function loadClip(ctx: AudioContext, url: string) {
+  let buffer = clips.get(url);
   if (!buffer) {
-    buffer = fetch(`/audio/${clip}.mp3`)
+    buffer = fetch(url)
       .then((response) => response.arrayBuffer())
       .then((data) => ctx.decodeAudioData(data))
       .catch(() => null);
-    clips.set(clip, buffer);
+    clips.set(url, buffer);
   }
   return buffer;
 }
 
-export function playClips(names: Clip[], { loop = false, volume = 1 } = {}) {
-  return startClips(names, { loop, volume, isCheer: false });
+export function playClip(url: string, { loop = false, volume = 1 } = {}) {
+  return startClip(url, { loop, volume, isCheer: false });
 }
 
-function startClips(names: Clip[], { loop, volume, isCheer }: { loop: boolean; volume: number; isCheer: boolean }) {
+function startClip(url: string, { loop, volume, isCheer }: { loop: boolean; volume: number; isCheer: boolean }) {
   if (isMuted()) return SILENCE;
   const { ctx, out } = getContext();
   const gain = ctx.createGain();
   gain.gain.value = volume;
   gain.connect(out);
   const slot = isCheer ? null : expectSound(LOADING_MS);
-  const sources: AudioBufferSourceNode[] = [];
+  let source: AudioBufferSourceNode | null = null;
   let stopped = false;
 
-  const started = Promise.all(names.map((name) => loadClip(ctx, name))).then((buffers) => {
-    if (stopped) return 0;
-    const start = ctx.currentTime;
-    let at = start;
-    for (const buffer of buffers) {
-      if (!buffer) continue;
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-      source.loop = loop;
-      source.connect(gain);
-      source.start(at);
-      sources.push(source);
-      at += buffer.duration;
+  const started = loadClip(ctx, url).then((buffer) => {
+    if (stopped || !buffer) {
+      gain.disconnect();
+      if (slot) slot.endsAt = 0;
+      return 0;
     }
-    const seconds = at - start;
-    if (slot) slot.endsAt = loop ? Infinity : performance.now() + seconds * 1000;
-    const last = sources.at(-1);
-    if (last) last.onended = () => gain.disconnect();
-    else gain.disconnect();
-    return seconds;
+    source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = loop;
+    source.connect(gain);
+    source.onended = () => gain.disconnect();
+    source.start();
+    if (slot) slot.endsAt = loop ? Infinity : performance.now() + buffer.duration * 1000;
+    return buffer.duration;
   });
 
   const rampTo = (value: number, seconds: number) => {
@@ -338,7 +333,7 @@ function startClips(names: Clip[], { loop, volume, isCheer }: { loop: boolean; v
       if (stopped) return;
       stopped = true;
       rampTo(0, fadeSeconds);
-      for (const source of sources) source.stop(ctx.currentTime + fadeSeconds);
+      source?.stop(ctx.currentTime + fadeSeconds);
       if (slot) slot.endsAt = performance.now() + fadeSeconds * 1000;
     },
   };
@@ -346,7 +341,7 @@ function startClips(names: Clip[], { loop, volume, isCheer }: { loop: boolean; v
 
 // The short delay lets the egg's own sound, started right after findEgg, claim its slot first.
 export function cheerWhenQuiet() {
-  if (cheer || isMuted()) return;
+  if (cheer || isMuted() || !siteSounds.cheer) return;
   const queued: { sound: ClipSound | null } = { sound: null };
   const tryCheer = () => {
     const wait = msUntilQuiet();
@@ -354,7 +349,7 @@ export function cheerWhenQuiet() {
       window.setTimeout(tryCheer, Math.min(wait, 1000));
       return;
     }
-    queued.sound = startClips(["cheer"], { loop: false, volume: CHEER_VOLUME, isCheer: true });
+    queued.sound = startClip(siteSounds.cheer, { loop: false, volume: CHEER_VOLUME, isCheer: true });
     void queued.sound.started.then((seconds) => {
       window.setTimeout(() => {
         if (cheer === queued) cheer = null;

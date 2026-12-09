@@ -256,6 +256,20 @@
           "label": "Pop-up when switching back to drunk"
         },
         "type": "Text"
+      },
+      "mosh_sound": {
+        "config": {
+          "label": "Mosh pit sound",
+          "select": "media"
+        },
+        "type": "Link"
+      },
+      "yeaaap_sound": {
+        "config": {
+          "label": "Yeaaap sound (Yeaaap button, merch cart, sound on)",
+          "select": "media"
+        },
+        "type": "Link"
       }
     }
   },

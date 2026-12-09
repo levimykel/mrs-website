@@ -2,18 +2,20 @@
 
 import { useEffect, useState, useSyncExternalStore, type Dispatch, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
-import { eggMessages, findEgg, registerEggText, sayEgg, toast, TOAST_EVENT, type EggText } from "./eggs";
+import { eggMessages, findEgg, playEggSound, registerEggText, sayEgg, toast, TOAST_EVENT, type EggText } from "./eggs";
 import { useEmojiCursors } from "./cursors";
 import { Lighter } from "./Lighter";
 import {
   expectSound,
   playBassDrop,
   playBurp,
-  playClips,
   playDrumFill,
   playFeedbackScreech,
   playPowerChord,
+  playSiteSound,
+  registerSiteSounds,
   type ClipSound,
+  type SiteSounds,
 } from "./sounds";
 
 const DRUNK_PINTS = 4;
@@ -31,12 +33,13 @@ export type ChaosLabels = {
   soberOff: string;
 };
 
-export function ChaosLayer({ labels, eggs }: { labels: ChaosLabels; eggs: EggText[] }) {
+export function ChaosLayer({ labels, eggs, sounds }: { labels: ChaosLabels; eggs: EggText[]; sounds: SiteSounds }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [drunk, setDrunk] = useState(false);
   const [sober, setSober] = useState(false);
 
   useEffect(() => registerEggText(eggs), [eggs]);
+  useEffect(() => registerSiteSounds(sounds), [sounds]);
   useEffect(() => {
     moshMessage = labels.moshMessage;
   }, [labels.moshMessage]);
@@ -80,7 +83,7 @@ export function ChaosLayer({ labels, eggs }: { labels: ChaosLabels; eggs: EggTex
         onClick={() => {
           setSober((s) => !s);
           toast(sober ? labels.soberOff : labels.soberOn);
-          if (sober) playBurp();
+          if (sober && !playEggSound("beer")) playBurp();
         }}
       >
         {sober ? labels.sober : labels.drunk}
@@ -157,7 +160,7 @@ export function moshPit() {
   if (root.classList.contains("moshing")) return;
   root.classList.add("moshing");
   toast(moshMessage);
-  playClips(["falling-mosh"]);
+  playSiteSound("mosh");
 
   const elements = Array.from(
     document.querySelectorAll<HTMLElement>(
@@ -251,7 +254,7 @@ export function gravityFails() {
   const root = document.documentElement;
   if (root.classList.contains("moshing")) return;
   root.classList.add("moshing");
-  playPowerChord();
+  if (!playEggSound("countin")) playPowerChord();
   findEgg("countin");
   sayEgg("countin");
 
@@ -316,7 +319,7 @@ export function desertRockRegion() {
   sayEgg("desert");
   shout("Nick");
   findEgg("desert");
-  const length = clipMs(playClips(["desert-rock-region", "lost-art-riff"]), 6500);
+  const length = clipMs(playEggSound("desert"), 6500);
   for (let i = 0; i < 3; i++) {
     const weed = document.createElement("span");
     weed.className = "tumbleweed";
@@ -351,7 +354,7 @@ export function frescoYBueno() {
   const root = document.documentElement;
   findEgg("fresco");
   eggMessages("fresco").forEach((line, i) => window.setTimeout(() => toast(line), i * 700));
-  void clipMs(playClips(["cool-and-good"]), 7000).then((ms) => {
+  void clipMs(playEggSound("fresco"), 7000).then((ms) => {
     root.classList.add("cool");
     window.setTimeout(() => root.classList.remove("cool"), ms);
     dropIce(ms);
@@ -393,7 +396,7 @@ function dropIce(ms: number) {
 export function falling() {
   findEgg("falling");
   sayEgg("falling");
-  void clipMs(playClips(["falling-intro"]), 6000).then((ms) =>
+  void clipMs(playEggSound("falling"), 6000).then((ms) =>
     document
       .querySelector("main")
       ?.animate(
@@ -408,12 +411,12 @@ export function falling() {
   );
 }
 
-function clipMs(sound: ClipSound, mutedMs: number) {
-  return sound.started.then((seconds) => (seconds > 0 ? seconds * 1000 : mutedMs));
+function clipMs(sound: ClipSound | null, silentMs: number) {
+  return (sound?.started ?? Promise.resolve(0)).then((seconds) => (seconds > 0 ? seconds * 1000 : silentMs));
 }
 
 export function feedback() {
-  playFeedbackScreech();
+  if (!playEggSound("mrs")) playFeedbackScreech();
   flash();
   findEgg("mrs");
 }
@@ -421,7 +424,7 @@ export function feedback() {
 export function toeRack() {
   findEgg("toerack");
   eggMessages("toerack").forEach((line, i) => window.setTimeout(() => toast(line), i * 1200));
-  playClips(["toe-rack-chorus"]);
+  playEggSound("toerack");
   for (let i = 0; i < 24; i++) {
     const foot = document.createElement("span");
     foot.className = "beer-drop";
@@ -475,7 +478,7 @@ export function pourPint() {
   const done = () => beer.remove();
   pour.finished.then(() => {
     done();
-    playBurp();
+    if (!playEggSound("beer")) playBurp();
   }, done);
   findEgg("beer");
   pints += 1;
@@ -484,7 +487,7 @@ export function pourPint() {
 
 export function bassDrop() {
   findEgg("martin");
-  playBassDrop();
+  if (!playEggSound("martin")) playBassDrop();
   sayEgg("martin");
   document.body.animate(
     [
@@ -502,7 +505,7 @@ const DRUM_FILL = [0, 0.15, 0.3, 0.4, 0.5, 0.6, 0.68, 0.76, 0.84, 0.92, 1.0, 1.0
 
 export function drumFill() {
   findEgg("vincent");
-  playDrumFill(DRUM_FILL);
+  if (!playEggSound("vincent")) playDrumFill(DRUM_FILL);
   sayEgg("vincent");
   const headings = Array.from(document.querySelectorAll<HTMLElement>("main h1, main h2, main h3"));
   for (const [i, at] of DRUM_FILL.entries()) {

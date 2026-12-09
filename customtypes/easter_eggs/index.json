@@ -44,11 +44,25 @@
                 "multi": "paragraph"
               },
               "type": "StructuredText"
+            },
+            "sound": {
+              "config": {
+                "label": "Sound (an audio file; the lighter's sound loops while it is held)",
+                "select": "media"
+              },
+              "type": "Link"
             }
           },
           "label": "Easter eggs"
         },
         "type": "Group"
+      },
+      "cheer_sound": {
+        "config": {
+          "label": "Sound when someone finds a new egg",
+          "select": "media"
+        },
+        "type": "Link"
       }
     }
   },

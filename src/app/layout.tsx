@@ -9,7 +9,7 @@ import {
   Rubik_Wet_Paint,
   Special_Elite,
 } from "next/font/google";
-import { isFilled } from "@prismicio/client";
+import { isFilled, type LinkToMediaField } from "@prismicio/client";
 import { PrismicPreview, getPreviewRef } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
 import { getEasterEggs, getSettings } from "@/lib/data";
@@ -106,18 +106,24 @@ async function SettingsHeader() {
           soberOff: data?.sober_off_message ?? "",
         }}
         eggs={
-          easterEggs?.data.eggs.flatMap(({ egg, name, messages }) =>
+          easterEggs?.data.eggs.flatMap(({ egg, name, messages, sound }) =>
             egg
               ? [
                   {
                     egg,
                     name: name ?? "",
                     messages: messages.map((m) => ("text" in m ? m.text : "")).filter(Boolean),
+                    sound: mediaUrl(sound),
                   },
                 ]
               : [],
           ) ?? []
         }
+        sounds={{
+          cheer: mediaUrl(easterEggs?.data.cheer_sound),
+          mosh: mediaUrl(data?.mosh_sound),
+          yeaaap: mediaUrl(data?.yeaaap_sound),
+        }}
       />
       <Shouts
         shouts={
@@ -139,4 +145,8 @@ async function SettingsHeader() {
 async function SettingsFooter() {
   const settings = await getSettings(await getPreviewRef());
   return <Footer settings={settings} />;
+}
+
+function mediaUrl(link: LinkToMediaField | undefined) {
+  return link && isFilled.linkToMedia(link) ? (link.url ?? "") : "";
 }

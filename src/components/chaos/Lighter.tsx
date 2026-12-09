@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { eggMessages, findEgg, toast } from "./eggs";
-import { playClips, type ClipSound } from "./sounds";
+import { eggMessages, findEgg, playEggSound, toast } from "./eggs";
+import type { ClipSound } from "./sounds";
 
 const HOLD_MS = 1500;
 const STEADY_PX = 12;
@@ -63,7 +63,7 @@ export function Lighter() {
       setOrder(shuffled(CROWD.length));
       window.getSelection()?.removeAllRanges();
       setFlame(at);
-      crowdNoise = playClips(["crowd"], { loop: true, volume: CROWD_START_VOLUME });
+      crowdNoise = playEggSound("lighter", { loop: true, volume: CROWD_START_VOLUME });
       findEgg("lighter");
       const lines = eggMessages("lighter");
       if (lines[0]) toast(lines[0]);

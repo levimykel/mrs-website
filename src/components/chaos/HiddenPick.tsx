@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { eggMessages, findEgg, toast } from "./eggs";
-import { playClips } from "./sounds";
+import { eggMessages, findEgg, playEggSound, toast } from "./eggs";
 
 type Spot = { top: number; left: number; rotate: number; size: number };
 
@@ -40,7 +39,7 @@ export function HiddenPick() {
       }}
       onClick={() => {
         setFound(true);
-        playClips(["just-got-paid-end"]);
+        playEggSound("pick");
         const messages = eggMessages("pick");
         const lines = messages.filter((line) => !line.includes("{count}"));
         const tally = messages.find((line) => line.includes("{count}"));

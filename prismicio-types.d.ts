@@ -255,6 +255,16 @@ export interface EasterEggsDocumentDataEggsItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	messages: prismic.RichTextField;
+	
+	/**
+	 * Sound (an audio file; the lighter's sound loops while it is held) field in *Easter eggs → Easter eggs*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: easter_eggs.eggs[].sound
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	sound: prismic.LinkToMediaField<prismic.FieldState, never>;
 }
 
 /**
@@ -271,6 +281,17 @@ interface EasterEggsDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	eggs: prismic.GroupField<Simplify<EasterEggsDocumentDataEggsItem>>;
+	
+	/**
+	 * Sound when someone finds a new egg field in *Easter eggs*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: easter_eggs.cheer_sound
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	cheer_sound: prismic.LinkToMediaField<prismic.FieldState, never>;
 }
 
 /**
@@ -1024,6 +1045,28 @@ interface SettingsDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	sober_off_message: prismic.KeyTextField;
+	
+	/**
+	 * Mosh pit sound field in *Settings*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.mosh_sound
+	 * - **Tab**: Buttons & pop-ups
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	mosh_sound: prismic.LinkToMediaField<prismic.FieldState, never>;
+	
+	/**
+	 * Yeaaap sound (Yeaaap button, merch cart, sound on) field in *Settings*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.yeaaap_sound
+	 * - **Tab**: Buttons & pop-ups
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	yeaaap_sound: prismic.LinkToMediaField<prismic.FieldState, never>;
 }
 
 /**
