@@ -31,6 +31,8 @@ export function subscribeMuted(listener: () => void) {
   };
 }
 
+const YEAAAP_MS = 7400;
+
 export function playYeaaap({ pitch = 1 }: { pitch?: number } = {}) {
   if (isMuted()) return;
   yeaaapAudio ??= new Audio("/audio/yeaaap.mp3");
@@ -39,6 +41,7 @@ export function playYeaaap({ pitch = 1 }: { pitch?: number } = {}) {
   audio.playbackRate = pitch;
   audio.preservesPitch = false;
   void audio.play().catch(() => {});
+  expectSound(YEAAAP_MS / pitch);
 }
 
 export function randomPitch() {
@@ -114,47 +117,11 @@ function strum(ctx: AudioContext, destination: AudioNode, start: number, seconds
   });
 }
 
-const NOTE = { A2: 110, E2: 82.41, G2: 98, Bb2: 116.54 };
-
-function playRiff(riff: [keyof typeof NOTE, number][], beat: number) {
-  const { ctx, out } = getContext();
-  const { input, output } = amp(ctx, out, { drive: 90 });
-  const start = ctx.currentTime;
-  let at = start;
-  for (const [note, beats] of riff) {
-    const root = NOTE[note];
-    for (const [i, frequency] of [root, root * 1.5, root * 2].entries()) {
-      const source = ctx.createBufferSource();
-      source.buffer = pluck(ctx, frequency, beats * beat + 0.4);
-      source.connect(input);
-      source.start(at + i * 0.012);
-      source.stop(at + beats * beat);
-    }
-    at += beats * beat;
-  }
-  output.gain.setValueAtTime(0.22, at);
-  output.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
-  return at - start;
-}
-
-export function playDesertRiff() {
-  return playRiff(
-    [
-      ["E2", 0.5],
-      ["E2", 0.5],
-      ["G2", 1],
-      ["E2", 0.5],
-      ["Bb2", 0.5],
-      ["A2", 2],
-    ],
-    0.42,
-  );
-}
-
 export function playPowerChord(seconds = 1.8) {
   const { ctx, out } = getContext();
   const { input, output } = amp(ctx, out);
   const now = ctx.currentTime;
+  expectSound(seconds * 1000);
   strum(ctx, input, now, seconds);
   output.gain.setValueAtTime(0.22, now + seconds - 0.3);
   output.gain.exponentialRampToValueAtTime(0.0001, now + seconds);
@@ -164,6 +131,7 @@ export function playFeedbackScreech(seconds = 3.2) {
   const { ctx, out } = getContext();
   const { input, output } = amp(ctx, out, { drive: 120 });
   const now = ctx.currentTime;
+  expectSound(seconds * 1000);
   strum(ctx, input, now, seconds);
 
   const feedback = ctx.createOscillator();
@@ -198,6 +166,7 @@ export function playBassDrop() {
   const { ctx, out } = getContext();
   const { input, output } = amp(ctx, out, { drive: 8, volume: 0.5 });
   const now = ctx.currentTime;
+  expectSound(2500);
   const source = ctx.createBufferSource();
   source.buffer = pluck(ctx, E2 / 2, 2.5);
   source.playbackRate.setValueAtTime(1, now + 0.3);
@@ -210,6 +179,7 @@ export function playBassDrop() {
 export function playDrumFill(hits: number[]) {
   const { ctx, out } = getContext();
   const now = ctx.currentTime;
+  expectSound((Math.max(0, ...hits) + 0.3) * 1000);
   hits.forEach((at, i) => (i % 2 === 0 ? kick(ctx, out, now + at) : snare(ctx, out, now + at)));
 }
 
@@ -245,6 +215,7 @@ function snare(ctx: AudioContext, speaker: AudioNode, at: number) {
 export function playBurp() {
   const { ctx, out } = getContext();
   const now = ctx.currentTime;
+  expectSound(700);
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = "sawtooth";
@@ -257,4 +228,139 @@ export function playBurp() {
   osc.connect(gain).connect(out);
   osc.start(now);
   osc.stop(now + 0.7);
+}
+
+export type Clip =
+  | "cheer"
+  | "cool-and-good"
+  | "crowd"
+  | "desert-rock-region"
+  | "falling-intro"
+  | "falling-mosh"
+  | "just-got-paid-end"
+  | "lost-art-riff"
+  | "toe-rack-chorus";
+
+export type ClipSound = {
+  started: Promise<number>;
+  setVolume: (volume: number, seconds: number) => void;
+  stop: (fadeSeconds?: number) => void;
+};
+
+const SILENCE: ClipSound = { started: Promise.resolve(0), setVolume: () => {}, stop: () => {} };
+const LOADING_MS = 1500;
+const CHEER_DELAY_MS = 250;
+const CHEER_VOLUME = 0.7;
+
+const playing = new Set<{ endsAt: number }>();
+const clips = new Map<Clip, Promise<AudioBuffer | null>>();
+let cheer: { sound: ClipSound | null } | null = null;
+
+export function expectSound(ms: number) {
+  if (cheer?.sound) {
+    cheer.sound.stop(0.3);
+    cheer = null;
+  }
+  const slot = { endsAt: performance.now() + ms };
+  playing.add(slot);
+  return slot;
+}
+
+function msUntilQuiet() {
+  const now = performance.now();
+  let quietAt = now;
+  for (const slot of playing) {
+    if (slot.endsAt <= now) playing.delete(slot);
+    else quietAt = Math.max(quietAt, slot.endsAt);
+  }
+  return quietAt - now;
+}
+
+function loadClip(ctx: AudioContext, clip: Clip) {
+  let buffer = clips.get(clip);
+  if (!buffer) {
+    buffer = fetch(`/audio/${clip}.mp3`)
+      .then((response) => response.arrayBuffer())
+      .then((data) => ctx.decodeAudioData(data))
+      .catch(() => null);
+    clips.set(clip, buffer);
+  }
+  return buffer;
+}
+
+export function playClips(names: Clip[], { loop = false, volume = 1 } = {}) {
+  return startClips(names, { loop, volume, isCheer: false });
+}
+
+function startClips(names: Clip[], { loop, volume, isCheer }: { loop: boolean; volume: number; isCheer: boolean }) {
+  if (isMuted()) return SILENCE;
+  const { ctx, out } = getContext();
+  const gain = ctx.createGain();
+  gain.gain.value = volume;
+  gain.connect(out);
+  const slot = isCheer ? null : expectSound(LOADING_MS);
+  const sources: AudioBufferSourceNode[] = [];
+  let stopped = false;
+
+  const started = Promise.all(names.map((name) => loadClip(ctx, name))).then((buffers) => {
+    if (stopped) return 0;
+    const start = ctx.currentTime;
+    let at = start;
+    for (const buffer of buffers) {
+      if (!buffer) continue;
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = loop;
+      source.connect(gain);
+      source.start(at);
+      sources.push(source);
+      at += buffer.duration;
+    }
+    const seconds = at - start;
+    if (slot) slot.endsAt = loop ? Infinity : performance.now() + seconds * 1000;
+    const last = sources.at(-1);
+    if (last) last.onended = () => gain.disconnect();
+    else gain.disconnect();
+    return seconds;
+  });
+
+  const rampTo = (value: number, seconds: number) => {
+    const now = ctx.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(gain.gain.value, now);
+    gain.gain.linearRampToValueAtTime(value, now + seconds);
+  };
+
+  return {
+    started,
+    setVolume: rampTo,
+    stop: (fadeSeconds = 0) => {
+      if (stopped) return;
+      stopped = true;
+      rampTo(0, fadeSeconds);
+      for (const source of sources) source.stop(ctx.currentTime + fadeSeconds);
+      if (slot) slot.endsAt = performance.now() + fadeSeconds * 1000;
+    },
+  };
+}
+
+// The short delay lets the egg's own sound, started right after findEgg, claim its slot first.
+export function cheerWhenQuiet() {
+  if (cheer || isMuted()) return;
+  const queued: { sound: ClipSound | null } = { sound: null };
+  const tryCheer = () => {
+    const wait = msUntilQuiet();
+    if (wait > 0) {
+      window.setTimeout(tryCheer, Math.min(wait, 1000));
+      return;
+    }
+    queued.sound = startClips(["cheer"], { loop: false, volume: CHEER_VOLUME, isCheer: true });
+    void queued.sound.started.then((seconds) => {
+      window.setTimeout(() => {
+        if (cheer === queued) cheer = null;
+      }, seconds * 1000);
+    });
+  };
+  window.setTimeout(tryCheer, CHEER_DELAY_MS);
+  cheer = queued;
 }

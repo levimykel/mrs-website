@@ -1,3 +1,5 @@
+import { cheerWhenQuiet } from "./sounds";
+
 export const EGG_IDS = [
   "countin",
   "mrs",
@@ -62,7 +64,9 @@ export function findEgg(id: EggId) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...found]));
   } catch {}
   window.dispatchEvent(new CustomEvent(EGG_EVENT, { detail: { id, isNew, total: found.size } }));
-  if (isNew) toast(`🤘 ${eggText.get(id)?.name || id} (${found.size}/${EGG_COUNT})`);
+  if (!isNew) return;
+  toast(`🤘 ${eggText.get(id)?.name || id} (${found.size}/${EGG_COUNT})`);
+  cheerWhenQuiet();
 }
 
 export function toast(message: string) {

@@ -6,13 +6,14 @@ import { eggMessages, findEgg, registerEggText, sayEgg, toast, TOAST_EVENT, type
 import { useEmojiCursors } from "./cursors";
 import { Lighter } from "./Lighter";
 import {
-  isMuted,
+  expectSound,
   playBassDrop,
   playBurp,
-  playDesertRiff,
+  playClips,
   playDrumFill,
   playFeedbackScreech,
   playPowerChord,
+  type ClipSound,
 } from "./sounds";
 
 const DRUNK_PINTS = 4;
@@ -156,10 +157,7 @@ export function moshPit() {
   if (root.classList.contains("moshing")) return;
   root.classList.add("moshing");
   toast(moshMessage);
-  playPowerChord(2.4);
-  playDrumFill(MOSH_BEATS);
-  window.setTimeout(() => playPowerChord(2.4), 2400);
-  window.setTimeout(() => playPowerChord(1.2), 4800);
+  playClips(["falling-mosh"]);
 
   const elements = Array.from(
     document.querySelectorAll<HTMLElement>(
@@ -249,8 +247,6 @@ function crowdSurf() {
   return ride;
 }
 
-const MOSH_BEATS = Array.from({ length: 44 }, (_, i) => i * 0.12);
-
 export function gravityFails() {
   const root = document.documentElement;
   if (root.classList.contains("moshing")) return;
@@ -320,7 +316,7 @@ export function desertRockRegion() {
   sayEgg("desert");
   shout("Nick");
   findEgg("desert");
-  const seconds = playDesertRiff();
+  const length = clipMs(playClips(["desert-rock-region", "lost-art-riff"]), 6500);
   for (let i = 0; i < 3; i++) {
     const weed = document.createElement("span");
     weed.className = "tumbleweed";
@@ -348,19 +344,23 @@ export function desertRockRegion() {
         () => weed.remove(),
       );
   }
-  window.setTimeout(() => root.classList.remove("desert"), Math.max(6500, seconds * 1000 + 3500));
+  void length.then((ms) => window.setTimeout(() => root.classList.remove("desert"), Math.max(6500, ms)));
 }
 
 export function frescoYBueno() {
   const root = document.documentElement;
   findEgg("fresco");
   eggMessages("fresco").forEach((line, i) => window.setTimeout(() => toast(line), i * 700));
-  const stop = playSong("fresco-y-bueno", 7000);
-  root.classList.add("cool");
-  window.setTimeout(() => {
-    root.classList.remove("cool");
-    stop();
-  }, 7000);
+  void clipMs(playClips(["cool-and-good"]), 7000).then((ms) => {
+    root.classList.add("cool");
+    window.setTimeout(() => root.classList.remove("cool"), ms);
+    dropIce(ms);
+  });
+}
+
+const ICE_FALL_MS = 3000;
+
+function dropIce(ms: number) {
   for (let i = 0; i < 40; i++) {
     const cube = document.createElement("span");
     cube.className = "beer-drop";
@@ -377,8 +377,8 @@ export function frescoYBueno() {
           },
         ],
         {
-          duration: 2600 + Math.random() * 1400,
-          delay: Math.random() * 1800,
+          duration: ICE_FALL_MS * (0.85 + Math.random() * 0.45),
+          delay: Math.random() * Math.max(0, ms - ICE_FALL_MS * 1.3),
           easing: "ease-in",
           fill: "both",
         },
@@ -390,33 +390,26 @@ export function frescoYBueno() {
   }
 }
 
-function playSong(song: string, ms: number) {
-  const audio = document.querySelector<HTMLAudioElement>(`audio[data-song="${song}"]`);
-  if (!audio || isMuted()) return () => {};
-  audio.currentTime = 0;
-  void audio.play().catch(() => {});
-  const timer = window.setTimeout(() => audio.pause(), ms);
-  return () => {
-    window.clearTimeout(timer);
-    audio.pause();
-  };
-}
-
 export function falling() {
   findEgg("falling");
   sayEgg("falling");
-  playSong("falling", 6500);
-  document
-    .querySelector("main")
-    ?.animate(
-      [
-        { transform: "none" },
-        { transform: "translateY(35vh) rotate(4deg)", offset: 0.4 },
-        { transform: "translateY(80vh) rotate(-8deg)", offset: 0.75 },
-        { transform: "translateY(120vh) rotate(12deg)", opacity: 0.2 },
-      ],
-      { duration: 6000, easing: "ease-in" },
-    );
+  void clipMs(playClips(["falling-intro"]), 6000).then((ms) =>
+    document
+      .querySelector("main")
+      ?.animate(
+        [
+          { transform: "none" },
+          { transform: "translateY(35vh) rotate(4deg)", offset: 0.4 },
+          { transform: "translateY(80vh) rotate(-8deg)", offset: 0.75 },
+          { transform: "translateY(120vh) rotate(12deg)", opacity: 0.2 },
+        ],
+        { duration: ms, easing: "ease-in" },
+      ),
+  );
+}
+
+function clipMs(sound: ClipSound, mutedMs: number) {
+  return sound.started.then((seconds) => (seconds > 0 ? seconds * 1000 : mutedMs));
 }
 
 export function feedback() {
@@ -428,7 +421,7 @@ export function feedback() {
 export function toeRack() {
   findEgg("toerack");
   eggMessages("toerack").forEach((line, i) => window.setTimeout(() => toast(line), i * 1200));
-  playPowerChord();
+  playClips(["toe-rack-chorus"]);
   for (let i = 0; i < 24; i++) {
     const foot = document.createElement("span");
     foot.className = "beer-drop";
@@ -478,6 +471,7 @@ export function pourPint() {
     ],
     { duration: 4200, easing: "ease-in-out" },
   );
+  expectSound(4200);
   const done = () => beer.remove();
   pour.finished.then(() => {
     done();

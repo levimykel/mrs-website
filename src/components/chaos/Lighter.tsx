@@ -2,12 +2,15 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { eggMessages, findEgg, toast } from "./eggs";
+import { playClips, type ClipSound } from "./sounds";
 
 const HOLD_MS = 1500;
 const STEADY_PX = 12;
 const BUILD_MS = 1500;
 const MAX_STAGE = 12;
 const MESSAGE_STAGES = [4, 8, 12];
+const CROWD_START_VOLUME = 0.25;
+const CROWD_FADE_SECONDS = 0.8;
 const CROWD = [
   { left: 4, rise: 30 },
   { left: 12, rise: 70 },
@@ -40,10 +43,13 @@ export function Lighter() {
     let holdTimer = 0;
     let buildTimer = 0;
     let lit = false;
+    let crowdNoise: ClipSound | null = null;
 
     const putOut = () => {
       window.clearTimeout(holdTimer);
       window.clearInterval(buildTimer);
+      crowdNoise?.stop(CROWD_FADE_SECONDS);
+      crowdNoise = null;
       start = null;
       lit = false;
       root.classList.remove("lit", "holding", "touch");
@@ -57,6 +63,7 @@ export function Lighter() {
       setOrder(shuffled(CROWD.length));
       window.getSelection()?.removeAllRanges();
       setFlame(at);
+      crowdNoise = playClips(["crowd"], { loop: true, volume: CROWD_START_VOLUME });
       findEgg("lighter");
       const lines = eggMessages("lighter");
       if (lines[0]) toast(lines[0]);
@@ -64,6 +71,7 @@ export function Lighter() {
       buildTimer = window.setInterval(() => {
         current = Math.min(MAX_STAGE, current + 1);
         setStage(current);
+        crowdNoise?.setVolume(CROWD_START_VOLUME + ((1 - CROWD_START_VOLUME) * current) / MAX_STAGE, BUILD_MS / 1000);
         const line = lines[MESSAGE_STAGES.indexOf(current) + 1];
         if (MESSAGE_STAGES.includes(current) && line) toast(line);
         if (current === MAX_STAGE) window.clearInterval(buildTimer);

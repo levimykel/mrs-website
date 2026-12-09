@@ -40,7 +40,7 @@ export default function Music({ slice }: MusicProps) {
                 <h3>{egg ? <EggTrigger egg={egg}>{title}</EggTrigger> : title}</h3>
                 {track.description ? <p>{withCool(track.description)}</p> : null}
                 {isFilled.linkToMedia(track.audio) && track.audio.url ? (
-                  <audio controls preload="none" src={track.audio.url} data-song={slug} />
+                  <audio controls preload="none" src={track.audio.url} />
                 ) : null}
                 {isFilled.embed(track.embed) && track.embed.html ? (
                   <div className="embed" dangerouslySetInnerHTML={{ __html: track.embed.html }} />
