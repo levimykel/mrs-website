@@ -65,6 +65,64 @@
         },
         "type": "Link"
       }
+    },
+    "Slop mode": {
+      "slop_headings": {
+        "config": {
+          "fields": {
+            "original": {
+              "config": {
+                "label": "Real heading",
+                "placeholder": "Meet the Culprits"
+              },
+              "type": "Text"
+            },
+            "rewrite": {
+              "config": {
+                "label": "Slop heading"
+              },
+              "type": "Text"
+            }
+          },
+          "label": "Heading rewrites"
+        },
+        "type": "Group"
+      },
+      "slop_helpful_label": {
+        "config": {
+          "label": "Feedback question",
+          "placeholder": "Was this helpful?"
+        },
+        "type": "Text"
+      },
+      "slop_thumbs_up": {
+        "config": {
+          "label": "Pop-ups after thumbs up (one per paragraph)",
+          "multi": "paragraph"
+        },
+        "type": "StructuredText"
+      },
+      "slop_thumbs_down": {
+        "config": {
+          "label": "Pop-ups after thumbs down (one per paragraph)",
+          "multi": "paragraph"
+        },
+        "type": "StructuredText"
+      },
+      "slop_regenerate_label": {
+        "config": {
+          "label": "Regenerate button",
+          "placeholder": "↻ Regenerate"
+        },
+        "type": "Text"
+      },
+      "slop_regenerate_messages": {
+        "config": {
+          "label": "Pop-ups after regenerate (one per paragraph)",
+          "multi": "paragraph"
+        },
+        "type": "StructuredText"
+      }
     }
   },
   "label": "Easter eggs",

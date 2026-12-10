@@ -1,5 +1,5 @@
 import { isFilled, type Content } from "@prismicio/client";
-import { PrismicNextImage } from "@prismicio/next";
+import { SlopImage } from "@/components/SlopImage";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import { wobble } from "@/lib/wobble";
 import { EggTrigger, ShoutTrigger } from "@/components/chaos/EggTrigger";
@@ -20,7 +20,7 @@ export default function BandMembers({ slice }: BandMembersProps) {
       <div className="members">
         {members.map((member, i) => {
           if (!isFilled.contentRelationship(member) || !member.data) return null;
-          const { name, instrument, photo, bio, weird_fact, shake_level, sound } = member.data;
+          const { name, instrument, photo, photo_slop, bio, weird_fact, slop_fact, shake_level, sound } = member.data;
           return (
             <article
               key={member.id}
@@ -29,8 +29,9 @@ export default function BandMembers({ slice }: BandMembersProps) {
             >
               {isFilled.image(photo) ? (
                 <ShoutTrigger name={name ?? ""} sound={isFilled.linkToMedia(sound) ? (sound.url ?? "") : ""}>
-                  <PrismicNextImage
+                  <SlopImage
                     field={photo}
+                    slop={photo_slop}
                     className="shaky-img"
                     data-shake={shake_level ?? "unhinged"}
                     fallbackAlt=""
@@ -58,7 +59,11 @@ export default function BandMembers({ slice }: BandMembersProps) {
                     <PrismicRichText field={bio} />
                   </div>
                 ) : null}
-                {weird_fact ? <p className="weird-fact">⚠️ {weird_fact}</p> : null}
+                {weird_fact ? (
+                  <p className="weird-fact">
+                    ⚠️ <span data-slop={slop_fact || undefined}>{weird_fact}</span>
+                  </p>
+                ) : null}
               </div>
             </article>
           );

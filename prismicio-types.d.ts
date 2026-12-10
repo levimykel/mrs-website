@@ -127,6 +127,28 @@ interface BandMemberDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
 	 */
 	sound: prismic.LinkToMediaField<prismic.FieldState, never>;
+	
+	/**
+	 * Made-up fact (slop mode) field in *Band Member*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: band_member.slop_fact
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	slop_fact: prismic.KeyTextField;
+	
+	/**
+	 * Photo (slop mode version) field in *Band Member*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: band_member.photo_slop
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	photo_slop: prismic.ImageField<never>;
 }
 
 /**
@@ -220,6 +242,17 @@ interface BeerDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/color
 	 */
 	glow: prismic.ColorField;
+	
+	/**
+	 * Label (slop mode version) field in *Beer*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: beer.label_slop
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	label_slop: prismic.ImageField<never>;
 }
 
 /**
@@ -279,6 +312,31 @@ export interface EasterEggsDocumentDataEggsItem {
 }
 
 /**
+ * Item in *Easter eggs → Heading rewrites*
+ */
+export interface EasterEggsDocumentDataSlopHeadingsItem {
+	/**
+	 * Real heading field in *Easter eggs → Heading rewrites*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Meet the Culprits
+	 * - **API ID Path**: easter_eggs.slop_headings[].original
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	original: prismic.KeyTextField;
+	
+	/**
+	 * Slop heading field in *Easter eggs → Heading rewrites*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: easter_eggs.slop_headings[].rewrite
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	rewrite: prismic.KeyTextField;
+}
+
+/**
  * Content for Easter eggs documents
  */
 interface EasterEggsDocumentData {
@@ -302,7 +360,71 @@ interface EasterEggsDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
 	 */
-	cheer_sound: prismic.LinkToMediaField<prismic.FieldState, never>;
+	cheer_sound: prismic.LinkToMediaField<prismic.FieldState, never>;/**
+	 * Heading rewrites field in *Easter eggs*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: easter_eggs.slop_headings[]
+	 * - **Tab**: Slop mode
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	slop_headings: prismic.GroupField<Simplify<EasterEggsDocumentDataSlopHeadingsItem>>;
+	
+	/**
+	 * Feedback question field in *Easter eggs*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Was this helpful?
+	 * - **API ID Path**: easter_eggs.slop_helpful_label
+	 * - **Tab**: Slop mode
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	slop_helpful_label: prismic.KeyTextField;
+	
+	/**
+	 * Pop-ups after thumbs up (one per paragraph) field in *Easter eggs*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: easter_eggs.slop_thumbs_up
+	 * - **Tab**: Slop mode
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	slop_thumbs_up: prismic.RichTextField;
+	
+	/**
+	 * Pop-ups after thumbs down (one per paragraph) field in *Easter eggs*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: easter_eggs.slop_thumbs_down
+	 * - **Tab**: Slop mode
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	slop_thumbs_down: prismic.RichTextField;
+	
+	/**
+	 * Regenerate button field in *Easter eggs*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: ↻ Regenerate
+	 * - **API ID Path**: easter_eggs.slop_regenerate_label
+	 * - **Tab**: Slop mode
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	slop_regenerate_label: prismic.KeyTextField;
+	
+	/**
+	 * Pop-ups after regenerate (one per paragraph) field in *Easter eggs*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: easter_eggs.slop_regenerate_messages
+	 * - **Tab**: Slop mode
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	slop_regenerate_messages: prismic.RichTextField;
 }
 
 /**
@@ -339,6 +461,16 @@ export interface GigDocumentDataPhotosItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	caption: prismic.KeyTextField;
+	
+	/**
+	 * Photo (slop mode version) field in *Gig → Photos*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: gig.photos[].image_slop
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image_slop: prismic.ImageField<never>;
 }
 
 /**
@@ -501,6 +633,17 @@ interface GigDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	clips: prismic.GroupField<Simplify<GigDocumentDataClipsItem>>;
+	
+	/**
+	 * Poster (slop mode version) field in *Gig*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: gig.poster_slop
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	poster_slop: prismic.ImageField<never>;
 }
 
 /**
@@ -1094,7 +1237,7 @@ export interface BandMembersSliceDefaultPrimaryMembersItem {
 	 * - **API ID Path**: band_members.default.primary.members[].member
 	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
-	member: ContentRelationshipFieldWithData<[{"fields":["name","instrument","photo","bio","weird_fact","shake_level","sound"],"id":"band_member"}]>;
+	member: ContentRelationshipFieldWithData<[{"fields":["name","instrument","photo","photo_slop","bio","weird_fact","slop_fact","shake_level","sound"],"id":"band_member"}]>;
 }
 
 /**
@@ -1157,7 +1300,7 @@ export interface BeerCellarSliceDefaultPrimaryBeersItem {
 	 * - **API ID Path**: beer_cellar.default.primary.beers[].beer
 	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
 	 */
-	beer: ContentRelationshipFieldWithData<[{"fields":["name","style","abv","label","tasting_notes","side_effects","glow"],"id":"beer"}]>;
+	beer: ContentRelationshipFieldWithData<[{"fields":["name","style","abv","label","label_slop","tasting_notes","side_effects","glow"],"id":"beer"}]>;
 }
 
 /**
@@ -1322,6 +1465,16 @@ export interface ChaosHeroSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	sticker_bottom: prismic.KeyTextField;
+	
+	/**
+	 * Image (slop mode version) field in *Chaos Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: chaos_hero.default.primary.image_slop
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image_slop: prismic.ImageField<never>;
 }
 
 /**
@@ -1641,6 +1794,16 @@ export interface MerchTableSliceDefaultPrimaryItemsItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/boolean
 	 */
 	real: prismic.BooleanField;
+	
+	/**
+	 * Image (slop mode version) field in *Merch Table → Default → Primary → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: merch_table.default.primary.items[].image_slop
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image_slop: prismic.ImageField<never>;
 }
 
 /**
@@ -2015,6 +2178,16 @@ export interface PhotoGallerySliceDefaultPrimaryPhotosItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	caption: prismic.KeyTextField;
+	
+	/**
+	 * Photo (slop mode version) field in *Photo Gallery → Default → Primary → Photos*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: photo_gallery.default.primary.photos[].image_slop
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image_slop: prismic.ImageField<never>;
 }
 
 /**
@@ -2098,6 +2271,16 @@ export interface SlopGallerySliceDefaultPrimaryItemsItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/number
 	 */
 	confidence: prismic.NumberField;
+	
+	/**
+	 * Real photo (shown in slop mode) field in *Slop Gallery → Default → Primary → Items*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: slop_gallery.default.primary.items[].image_slop
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image_slop: prismic.ImageField<never>;
 }
 
 /**
@@ -2221,6 +2404,16 @@ export interface TheBarSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
 	map_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Photo (slop mode version) field in *The Bar → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: the_bar.default.primary.photo_slop
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	photo_slop: prismic.ImageField<never>;
 }
 
 /**
@@ -2374,6 +2567,7 @@ declare module "@prismicio/client" {
 			EasterEggsDocument,
 			EasterEggsDocumentData,
 			EasterEggsDocumentDataEggsItem,
+			EasterEggsDocumentDataSlopHeadingsItem,
 			GigDocument,
 			GigDocumentData,
 			GigDocumentDataPhotosItem,

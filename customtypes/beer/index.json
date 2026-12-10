@@ -55,6 +55,12 @@
           "label": "Glow colour"
         },
         "type": "Color"
+      },
+      "label_slop": {
+        "config": {
+          "label": "Label (slop mode version)"
+        },
+        "type": "Image"
       }
     }
   },

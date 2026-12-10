@@ -58,6 +58,18 @@
           "select": "media"
         },
         "type": "Link"
+      },
+      "slop_fact": {
+        "config": {
+          "label": "Made-up fact (slop mode)"
+        },
+        "type": "Text"
+      },
+      "photo_slop": {
+        "config": {
+          "label": "Photo (slop mode version)"
+        },
+        "type": "Image"
       }
     }
   },

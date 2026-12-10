@@ -1869,9 +1869,73 @@ html.slop body {
   font-family: var(--font-comic) !important;
 }
 
-html.slop img {
+html.slop img:not([data-slop-src]) {
   filter: hue-rotate(140deg) saturate(4) blur(0.5px);
   border-radius: 40% 60% 30% 70% / 60% 30% 70% 40% !important;
+}
+
+.slop-typing::after {
+  content: "▍";
+  margin-left: 2px;
+  animation: slop-blink 0.8s steps(1) infinite;
+}
+
+@keyframes slop-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.slop-feedback {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 2rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.slop-feedback button {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  filter: grayscale(1);
+}
+
+.slop-feedback button.picked {
+  filter: none;
+  background: rgb(168 85 247 / 0.25);
+}
+
+.slop-regenerate {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 36;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #d4d4d8;
+  border-radius: 999px;
+  background: #fff;
+  color: #3f3f46;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.15);
+}
+
+html.slop-shuffled main {
+  display: flex;
+  flex-direction: column;
+}
+
+html.slop-regenerating main > section {
+  filter: blur(8px) saturate(3) hue-rotate(90deg);
+  transition: filter 0.3s;
 }
 
 html.slop main::before {
@@ -2178,5 +2242,11 @@ html.sober .shout {
 
   .beer-label-frame {
     rotate: calc(var(--rot) * -0.7);
+  }
+
+  .slop-regenerate {
+    left: 1rem;
+    bottom: 0.6rem;
+    translate: none;
   }
 }

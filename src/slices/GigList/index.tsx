@@ -1,5 +1,6 @@
 import { asDate, isFilled, type Content } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink, getPreviewRef } from "@prismicio/next";
+import { PrismicNextLink, getPreviewRef } from "@prismicio/next";
+import { SlopImage } from "@/components/SlopImage";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import { getGigs } from "@/lib/data";
 import { gigDateFormat } from "@/lib/dates";
@@ -33,9 +34,19 @@ export default async function GigList({ slice }: GigListProps) {
             return (
               <li key={gig.id} className={`gig gig-${(gig.data.status ?? "upcoming").split(" ")[0]}`}>
                 {isFilled.image(gig.data.poster) ? (
-                  <PrismicNextImage field={gig.data.poster} className="gig-poster shaky-img" fallbackAlt="" />
+                  <SlopImage
+                    field={gig.data.poster}
+                    slop={gig.data.poster_slop}
+                    className="gig-poster shaky-img"
+                    fallbackAlt=""
+                  />
                 ) : isFilled.image(gig.data.photos[0]?.image) ? (
-                  <PrismicNextImage field={gig.data.photos[0].image} className="gig-poster shaky-img" fallbackAlt="" />
+                  <SlopImage
+                    field={gig.data.photos[0].image}
+                    slop={gig.data.photos[0].image_slop}
+                    className="gig-poster shaky-img"
+                    fallbackAlt=""
+                  />
                 ) : (
                   <div className="gig-poster gig-poster-missing">{slice.primary.missing_poster_text}</div>
                 )}

@@ -9,7 +9,7 @@ import {
   Rubik_Wet_Paint,
   Special_Elite,
 } from "next/font/google";
-import { isFilled, type LinkToMediaField } from "@prismicio/client";
+import { isFilled, type LinkToMediaField, type RichTextField } from "@prismicio/client";
 import { PrismicPreview, getPreviewRef } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
 import { getEasterEggs, getSettings } from "@/lib/data";
@@ -18,6 +18,7 @@ import { Footer } from "@/components/Footer";
 import { ChaosLayer } from "@/components/chaos/ChaosLayer";
 import { Shouts } from "@/components/chaos/Shouts";
 import { HiddenPick } from "@/components/chaos/HiddenPick";
+import { SlopMode } from "@/components/chaos/SlopMode";
 import "./globals.css";
 
 const marker = Permanent_Marker({
@@ -125,6 +126,18 @@ async function SettingsHeader() {
           yeaaap: mediaUrl(data?.yeaaap_sound),
         }}
       />
+      <SlopMode
+        text={{
+          headings: (easterEggs?.data.slop_headings ?? []).flatMap(({ original, rewrite }) =>
+            original && rewrite ? [{ original, rewrite }] : [],
+          ),
+          helpful: easterEggs?.data.slop_helpful_label ?? "",
+          thumbsUp: paragraphs(easterEggs?.data.slop_thumbs_up),
+          thumbsDown: paragraphs(easterEggs?.data.slop_thumbs_down),
+          regenerate: easterEggs?.data.slop_regenerate_label ?? "",
+          regenerateMessages: paragraphs(easterEggs?.data.slop_regenerate_messages),
+        }}
+      />
       <Shouts
         shouts={
           settings?.data.shouts.flatMap((s) => {
@@ -145,6 +158,10 @@ async function SettingsHeader() {
 async function SettingsFooter() {
   const settings = await getSettings(await getPreviewRef());
   return <Footer settings={settings} />;
+}
+
+function paragraphs(field: RichTextField | undefined) {
+  return (field ?? []).flatMap((block) => ("text" in block && block.text ? [block.text] : []));
 }
 
 function mediaUrl(link: LinkToMediaField | undefined) {

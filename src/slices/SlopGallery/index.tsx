@@ -1,5 +1,5 @@
 import type { Content } from "@prismicio/client";
-import { PrismicNextImage } from "@prismicio/next";
+import { SlopImage } from "@/components/SlopImage";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import { wobble } from "@/lib/wobble";
 
@@ -17,12 +17,10 @@ export default function SlopGallery({ slice }: SlopGalleryProps) {
       <div className="slop-grid">
         {slice.primary.items.map((item, i) => (
           <figure key={i} className="slop-item" style={{ "--rot": `${wobble(i + 31, 7)}deg` }}>
-            <PrismicNextImage field={item.image} className="shaky-img" fallbackAlt="" />
+            <SlopImage field={item.image} slop={item.image_slop} className="shaky-img" fallbackAlt="" />
             <figcaption>
               <span>{item.caption}</span>
-              {item.confidence !== null ? (
-                <span className="confidence">AI confidence: {item.confidence}%</span>
-              ) : null}
+              {item.confidence !== null ? <span className="confidence">AI confidence: {item.confidence}%</span> : null}
             </figcaption>
           </figure>
         ))}

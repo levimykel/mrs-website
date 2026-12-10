@@ -31,6 +31,12 @@
                   "label": "Caption"
                 },
                 "type": "Text"
+              },
+              "image_slop": {
+                "config": {
+                  "label": "Photo (slop mode version)"
+                },
+                "type": "Image"
               }
             },
             "label": "Photos"

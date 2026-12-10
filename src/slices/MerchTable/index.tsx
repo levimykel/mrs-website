@@ -1,5 +1,6 @@
 import { isFilled, type Content } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextLink } from "@prismicio/next";
+import { SlopImage } from "@/components/SlopImage";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import { HiddenCookie } from "@/components/chaos/HiddenCookie";
 import { wobble } from "@/lib/wobble";
@@ -24,7 +25,7 @@ export default function MerchTable({ slice }: MerchTableProps) {
           return (
             <li key={i} className="merch-item" style={{ "--rot": `${wobble(i + 47, 5)}deg` }}>
               <div className="merch-photo">
-                <PrismicNextImage field={item.image} className="shaky-img" fallbackAlt="" />
+                <SlopImage field={item.image} slop={item.image_slop} className="shaky-img" fallbackAlt="" />
                 {item.price !== null ? (
                   <span className="price-tag" style={{ "--chars": `${item.price}€`.length }}>
                     {item.price}€

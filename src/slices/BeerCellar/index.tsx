@@ -1,5 +1,5 @@
 import { isFilled, type Content } from "@prismicio/client";
-import { PrismicNextImage } from "@prismicio/next";
+import { SlopImage } from "@/components/SlopImage";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import { wobble } from "@/lib/wobble";
 import { PourButton } from "./PourButton";
@@ -18,7 +18,7 @@ export default function BeerCellar({ slice }: BeerCellarProps) {
       <div className="beers">
         {slice.primary.beers.map(({ beer }, i) => {
           if (!isFilled.contentRelationship(beer) || !beer.data) return null;
-          const { name, style, abv, label, tasting_notes, side_effects, glow } = beer.data;
+          const { name, style, abv, label, label_slop, tasting_notes, side_effects, glow } = beer.data;
           return (
             <article
               key={beer.id}
@@ -30,8 +30,9 @@ export default function BeerCellar({ slice }: BeerCellarProps) {
             >
               <div className="beer-label-frame">
                 {isFilled.image(label) ? (
-                  <PrismicNextImage
+                  <SlopImage
                     field={label}
+                    slop={label_slop}
                     className="beer-label shaky-img"
                     data-shake="earthquake"
                     fallbackAlt=""

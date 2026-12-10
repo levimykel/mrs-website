@@ -39,6 +39,12 @@
                   "min": 0
                 },
                 "type": "Number"
+              },
+              "image_slop": {
+                "config": {
+                  "label": "Real photo (shown in slop mode)"
+                },
+                "type": "Image"
               }
             },
             "label": "Items"

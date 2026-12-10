@@ -1,5 +1,6 @@
 import { isFilled, type Content } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextLink } from "@prismicio/next";
+import { SlopImage } from "@/components/SlopImage";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 
 export type TheBarProps = SliceComponentProps<Content.TheBarSlice>;
@@ -16,7 +17,12 @@ export default function TheBar({ slice }: TheBarProps) {
         <PrismicRichText field={slice.primary.heading} fallback={<h2>After Practice HQ</h2>} />
       </div>
       <div className="bar-card">
-        <PrismicNextImage field={slice.primary.photo} className="shaky-img bar-photo" fallbackAlt="" />
+        <SlopImage
+          field={slice.primary.photo}
+          slop={slice.primary.photo_slop}
+          className="shaky-img bar-photo"
+          fallbackAlt=""
+        />
         <div>
           <h3 className="bar-name">{slice.primary.bar_name || "The Bar"}</h3>
           <PrismicRichText field={slice.primary.description} />

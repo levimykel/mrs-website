@@ -52,6 +52,12 @@
             "label": "Bottom sticker"
           },
           "type": "Text"
+        },
+        "image_slop": {
+          "config": {
+            "label": "Image (slop mode version)"
+          },
+          "type": "Image"
         }
       },
       "version": ""

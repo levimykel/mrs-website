@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { asDate, isFilled } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink, getPreviewRef } from "@prismicio/next";
+import { PrismicNextLink, getPreviewRef } from "@prismicio/next";
+import { SlopImage } from "@/components/SlopImage";
 import { PrismicRichText } from "@prismicio/react";
 import { createClient } from "@/prismicio";
 import { getGig } from "@/lib/data";
@@ -26,7 +27,8 @@ export default function ShowPage({ params }: PageProps<"/shows/[uid]">) {
 async function Show({ params }: Pick<PageProps<"/shows/[uid]">, "params">) {
   const { uid } = await params;
   const gig = await getGig(uid, await getPreviewRef());
-  const { venue, city, date, poster, notes, status, tickets, setlist, highlight, photos, clips } = gig.data;
+  const { venue, city, date, poster, poster_slop, notes, status, tickets, setlist, highlight, photos, clips } =
+    gig.data;
   const day = asDate(date);
 
   return (
@@ -45,7 +47,7 @@ async function Show({ params }: Pick<PageProps<"/shows/[uid]">, "params">) {
       </header>
 
       {isFilled.image(poster) ? (
-        <PrismicNextImage field={poster} className="show-poster shaky-img" fallbackAlt="" />
+        <SlopImage field={poster} slop={poster_slop} className="show-poster shaky-img" fallbackAlt="" />
       ) : null}
 
       {highlight ? (
@@ -86,7 +88,7 @@ async function Show({ params }: Pick<PageProps<"/shows/[uid]">, "params">) {
             {photos.map((photo, i) =>
               isFilled.image(photo.image) ? (
                 <figure key={i} className="polaroid" style={{ "--rot": `${wobble(i + 61, 9)}deg` }}>
-                  <PrismicNextImage field={photo.image} className="shaky-img" fallbackAlt="" />
+                  <SlopImage field={photo.image} slop={photo.image_slop} className="shaky-img" fallbackAlt="" />
                   {photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
                 </figure>
               ) : null,

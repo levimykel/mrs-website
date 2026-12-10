@@ -1,6 +1,6 @@
 import type { Content } from "@prismicio/client";
 import { asText } from "@prismicio/client";
-import { PrismicNextImage } from "@prismicio/next";
+import { SlopImage } from "@/components/SlopImage";
 import type { SliceComponentProps } from "@prismicio/react";
 import { pick, wobble } from "@/lib/wobble";
 import { EggTrigger } from "@/components/chaos/EggTrigger";
@@ -38,7 +38,12 @@ export default function ChaosHero({ slice }: ChaosHeroProps) {
         </EggTrigger>
       </h1>
       {slice.primary.subtitle ? <p className="chaos-hero-subtitle">{slice.primary.subtitle}</p> : null}
-      <PrismicNextImage field={slice.primary.image} className="shaky-img chaos-hero-img" fallbackAlt="" />
+      <SlopImage
+        field={slice.primary.image}
+        slop={slice.primary.image_slop}
+        className="shaky-img chaos-hero-img"
+        fallbackAlt=""
+      />
       {slice.primary.sticker_top ? <div className="sticker sticker-a">{slice.primary.sticker_top}</div> : null}
       {slice.primary.sticker_bottom ? <div className="sticker sticker-b">{slice.primary.sticker_bottom}</div> : null}
     </section>

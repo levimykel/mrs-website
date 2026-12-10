@@ -28,8 +28,10 @@
                         "name",
                         "instrument",
                         "photo",
+                        "photo_slop",
                         "bio",
                         "weird_fact",
+                        "slop_fact",
                         "shake_level",
                         "sound"
                       ],

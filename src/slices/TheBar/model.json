@@ -55,6 +55,12 @@
             "select": "web"
           },
           "type": "Link"
+        },
+        "photo_slop": {
+          "config": {
+            "label": "Photo (slop mode version)"
+          },
+          "type": "Image"
         }
       },
       "version": ""

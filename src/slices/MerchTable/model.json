@@ -66,6 +66,12 @@
                   "placeholder_true": "Real"
                 },
                 "type": "Boolean"
+              },
+              "image_slop": {
+                "config": {
+                  "label": "Image (slop mode version)"
+                },
+                "type": "Image"
               }
             },
             "label": "Items"

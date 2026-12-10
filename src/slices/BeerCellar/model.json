@@ -36,6 +36,7 @@
                         "style",
                         "abv",
                         "label",
+                        "label_slop",
                         "tasting_notes",
                         "side_effects",
                         "glow"

@@ -1,5 +1,6 @@
 import { isFilled, type Content } from "@prismicio/client";
-import { PrismicNextImage, PrismicNextLink, getPreviewRef } from "@prismicio/next";
+import { PrismicNextLink, getPreviewRef } from "@prismicio/next";
+import { SlopImage } from "@/components/SlopImage";
 import type { SliceComponentProps } from "@prismicio/react";
 import { getNextGig } from "@/lib/data";
 import { gigDateFormat } from "@/lib/dates";
@@ -33,7 +34,12 @@ export default async function NextShow({ slice }: NextShowProps) {
       <h2 className="next-show-stamp">{heading}</h2>
       <div className="next-show-ticket">
         {isFilled.image(gig.data.poster) ? (
-          <PrismicNextImage field={gig.data.poster} className="next-show-poster shaky-img" fallbackAlt="" />
+          <SlopImage
+            field={gig.data.poster}
+            slop={gig.data.poster_slop}
+            className="next-show-poster shaky-img"
+            fallbackAlt=""
+          />
         ) : null}
         <div>
           <p className="next-show-countdown">{countdown}</p>
