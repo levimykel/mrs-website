@@ -50,6 +50,7 @@ export function ChaosLayer({ labels, eggs, sounds }: { labels: ChaosLabels; eggs
   useDrunkAfterPints(setDrunk);
   useWhileYouWereAway();
   useScrollTilt();
+  useTapJolt();
   usePrintSetlist();
   useEmojiCursors();
 
@@ -686,6 +687,33 @@ function useWhileYouWereAway() {
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+}
+
+function useTapJolt() {
+  useEffect(() => {
+    const touch = window.matchMedia("(hover: none)");
+    const onClick = (event: MouseEvent) => {
+      if (!touch.matches || !(event.target instanceof Element)) return;
+      const card = event.target.closest(".polaroid, .slop-item, .beer, .member, .merch-item");
+      const photo = event.target.closest(".shaky-img") ?? card?.querySelector(".shaky-img");
+      if (!(photo instanceof HTMLElement)) return;
+      photo.classList.remove("jolt");
+      // Reading layout between remove and add restarts the animation on repeat taps.
+      void photo.offsetWidth;
+      photo.classList.add("jolt");
+    };
+    const onEnd = (event: AnimationEvent) => {
+      if (event.animationName.startsWith("jolt-") && event.target instanceof Element) {
+        event.target.classList.remove("jolt");
+      }
+    };
+    window.addEventListener("click", onClick);
+    window.addEventListener("animationend", onEnd);
+    return () => {
+      window.removeEventListener("click", onClick);
+      window.removeEventListener("animationend", onEnd);
+    };
   }, []);
 }
 
