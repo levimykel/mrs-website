@@ -480,27 +480,30 @@ export function introduce(name: string, sound: string) {
 let pints = 0;
 
 export function pourPint() {
-  const beer = document.createElement("div");
-  beer.className = "pint-pour";
-  document.body.appendChild(beer);
-  const pour = beer.animate(
-    [
-      { transform: "translateY(100%)" },
-      { transform: "translateY(30%)", offset: 0.4 },
-      { transform: "translateY(32%)", offset: 0.7 },
-      { transform: "translateY(100%)" },
-    ],
-    { duration: 4200, easing: "ease-in-out" },
-  );
-  expectSound(4200);
-  const done = () => beer.remove();
-  pour.finished.then(() => {
-    done();
-    if (!playEggSound("beer")) playBurp();
-  }, done);
+  const sound = playEggSound("beer");
+  if (!sound) expectSound(4200);
   findEgg("beer");
   pints += 1;
   if (pints === DRUNK_PINTS) window.dispatchEvent(new Event(DRUNK_EVENT));
+  void clipMs(sound, 4200).then((ms) => {
+    const beer = document.createElement("div");
+    beer.className = "pint-pour";
+    document.body.appendChild(beer);
+    const pour = beer.animate(
+      [
+        { transform: "translateY(100%)" },
+        { transform: "translateY(30%)", offset: 0.4 },
+        { transform: "translateY(32%)", offset: 0.7 },
+        { transform: "translateY(100%)" },
+      ],
+      { duration: ms, easing: "ease-in-out" },
+    );
+    const done = () => beer.remove();
+    pour.finished.then(() => {
+      done();
+      if (!sound) playBurp();
+    }, done);
+  });
 }
 
 export function bassDrop() {

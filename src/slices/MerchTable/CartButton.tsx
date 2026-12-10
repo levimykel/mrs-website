@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { toast } from "@/components/chaos/eggs";
-import { playYeaaap, randomPitch } from "@/components/chaos/sounds";
 
 type CartLabels = { add: string; inCart: string };
 
@@ -15,7 +14,6 @@ export function CartButton({ labels, messages }: { labels: CartLabels; messages:
       className="chaos-button cart-button"
       onClick={() => {
         setClicks((c) => c + 1);
-        playYeaaap({ pitch: randomPitch() });
         if (messages.length > 0) toast(messages[clicks % messages.length]);
       }}
     >
