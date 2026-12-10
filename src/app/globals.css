@@ -1441,12 +1441,29 @@ main > section:nth-of-type(3n + 2) .slice-heading h2 {
   z-index: 90;
   right: 1rem;
   bottom: 1rem;
-  padding: 0.4rem 0.8rem;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
   font-family: var(--font-marker);
-  background: var(--cyan);
+  background: var(--paper);
   border: 3px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
   transform: rotate(4deg);
+}
+
+.sober-toggle .mode {
+  padding: 0.2rem 0.6rem;
+  opacity: 0.45;
+}
+
+.sober-toggle .mode.active {
+  background: var(--cyan);
+  outline: 2px solid var(--ink);
+  opacity: 1;
+}
+
+.sober-toggle:hover .mode:not(.active) {
+  opacity: 0.8;
 }
 
 .language-controls {

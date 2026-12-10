@@ -81,6 +81,8 @@ export function ChaosLayer({ labels, eggs, sounds }: { labels: ChaosLabels; eggs
       ) : null}
       <button
         type="button"
+        role="switch"
+        aria-checked={sober}
         className="sober-toggle"
         onClick={() => {
           setSober((s) => !s);
@@ -88,7 +90,8 @@ export function ChaosLayer({ labels, eggs, sounds }: { labels: ChaosLabels; eggs
           if (sober && !playEggSound("beer")) playBurp();
         }}
       >
-        {sober ? labels.sober : labels.drunk}
+        <span className={sober ? "mode" : "mode active"}>{labels.drunk}</span>
+        <span className={sober ? "mode active" : "mode"}>{labels.sober}</span>
       </button>
     </>
   );
