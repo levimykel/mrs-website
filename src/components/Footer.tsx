@@ -15,7 +15,6 @@ export function Footer({ settings }: { settings: SettingsDocument | null }) {
 
   return (
     <footer className="site-footer">
-      {data?.under_construction ? <div className="under-construction">{data.under_construction}</div> : null}
       {data && isFilled.richText(data.footer_text) ? <PrismicRichText field={data.footer_text} /> : null}
       {data?.ai_disclaimer ? <AiDisclaimer text={data.ai_disclaimer} /> : null}
       {data?.sign_off ? <p className="sign-off">{withCool(data.sign_off)}</p> : null}

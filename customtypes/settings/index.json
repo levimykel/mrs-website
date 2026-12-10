@@ -157,12 +157,6 @@
       }
     },
     "Footer": {
-      "under_construction": {
-        "config": {
-          "label": "Under construction banner"
-        },
-        "type": "Text"
-      },
       "ai_disclaimer": {
         "config": {
           "label": "AI joke",

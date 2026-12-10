@@ -884,17 +884,6 @@ interface SettingsDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	sign_off: prismic.KeyTextField;/**
-	 * Under construction banner field in *Settings*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.under_construction
-	 * - **Tab**: Footer
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	under_construction: prismic.KeyTextField;
-	
-	/**
 	 * AI joke field in *Settings*
 	 *
 	 * - **Field Type**: Text
