@@ -11,7 +11,6 @@ import {
   frescoYBueno,
   guitarSolo,
   introduce,
-  toeRack,
   yeaaapStretch,
 } from "./ChaosLayer";
 
@@ -24,7 +23,6 @@ const ACTIONS: Record<TriggerName, () => void> = {
   desert: desertRockRegion,
   fresco: frescoYBueno,
   falling,
-  toerack: toeRack,
 };
 
 export function EggTrigger({ egg, children }: { egg: TriggerName; children: ReactNode }) {

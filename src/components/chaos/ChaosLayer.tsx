@@ -114,14 +114,11 @@ function useToasts(setToasts: Dispatch<SetStateAction<Toast[]>>) {
 
 function useCountIn() {
   useEffect(() => {
-    let key = "";
+    let source = "";
     let taps: number[] = [];
-    const onKey = (event: KeyboardEvent) => {
-      if (event.repeat) return;
-      const target = event.target;
-      if (target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable]")) return;
-      if (event.key !== key) {
-        key = event.key;
+    const tap = (from: string) => {
+      if (from !== source) {
+        source = from;
         taps = [];
       }
       taps = [...taps, performance.now()].slice(-4);
@@ -134,8 +131,24 @@ function useCountIn() {
       const beat = gaps.reduce((a, b) => a + b, 0) / gaps.length;
       window.setTimeout(gravityFails, beat);
     };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.repeat) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable]")) return;
+      tap(`key:${event.key}`);
+    };
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest("a, button, input, textarea, select, label, [role=button]"))
+        return;
+      tap("pointer");
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
   }, []);
 }
 
@@ -436,7 +449,7 @@ export function feedback() {
 
 export function toeRack() {
   findEgg("toerack");
-  eggMessages("toerack").forEach((line, i) => window.setTimeout(() => toast(line), i * 1200));
+  sayEgg("toerack");
   playEggSound("toerack");
   for (let i = 0; i < 24; i++) {
     const foot = document.createElement("span");

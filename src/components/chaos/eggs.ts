@@ -16,7 +16,6 @@ export const EGG_IDS = [
   "yeaaap",
   "drunk",
   "away",
-  "logo",
   "pick",
   "lighter",
   "cookiejar",

@@ -1,4 +1,4 @@
-export const TRIGGERS = ["mrs", "martin", "vincent", "nick", "levi", "desert", "fresco", "falling", "toerack"] as const;
+export const TRIGGERS = ["mrs", "martin", "vincent", "nick", "levi", "desert", "fresco", "falling"] as const;
 
 export type TriggerName = (typeof TRIGGERS)[number];
 

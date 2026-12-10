@@ -4,7 +4,7 @@ import type { ImageField } from "@prismicio/client";
 import { PrismicNextImage } from "@prismicio/next";
 import Link from "next/link";
 import { useRef, type PointerEvent } from "react";
-import { eggMessages, findEgg, toast } from "./chaos/eggs";
+import { eggMessages, toast } from "./chaos/eggs";
 import { toeRack } from "./chaos/ChaosLayer";
 
 const SCRUBS_TO_TICKLE = 6;
@@ -35,11 +35,11 @@ export function Logo({ title, image }: { title: string; image: ImageField | unde
       [{ rotate: "0deg" }, { rotate: "-8deg" }, { rotate: "7deg" }, { rotate: "-5deg" }, { rotate: "0deg" }],
       { duration: 500 },
     );
-    const giggles = eggMessages("logo");
-    if (giggles.length > 0) toast(giggles[Math.min(state.tickles, giggles.length - 1)]);
     if (state.tickles === 0) {
-      findEgg("logo");
       toeRack();
+    } else {
+      const lines = eggMessages("toerack");
+      if (lines.length > 0) toast(lines[Math.min(state.tickles, lines.length - 1)]);
     }
     state.tickles += 1;
   };

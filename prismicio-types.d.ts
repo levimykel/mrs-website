@@ -245,7 +245,7 @@ export interface EasterEggsDocumentDataEggsItem {
 	 * - **API ID Path**: easter_eggs.eggs[].egg
 	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
-	egg: prismic.SelectField<"countin" | "mrs" | "beer" | "martin" | "vincent" | "nick" | "levi" | "slop" | "desert" | "fresco" | "falling" | "toerack" | "yeaaap" | "drunk" | "away" | "logo" | "pick" | "lighter" | "cookiejar" | "print">;
+	egg: prismic.SelectField<"countin" | "mrs" | "beer" | "martin" | "vincent" | "nick" | "levi" | "slop" | "desert" | "fresco" | "falling" | "toerack" | "yeaaap" | "drunk" | "away" | "pick" | "lighter" | "cookiejar" | "print">;
 	
 	/**
 	 * Name (shown when found) field in *Easter eggs → Easter eggs*
