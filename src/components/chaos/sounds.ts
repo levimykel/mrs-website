@@ -43,7 +43,7 @@ export function playSiteSound(name: "mosh") {
   return siteSounds[name] ? playClip(siteSounds[name]) : null;
 }
 
-const YEAAAP_MS = 7400;
+const YEAAAP_FALLBACK_MS = 3000;
 
 export function playYeaaap({ pitch = 1 }: { pitch?: number } = {}) {
   if (isMuted() || !siteSounds.yeaaap) return;
@@ -53,7 +53,8 @@ export function playYeaaap({ pitch = 1 }: { pitch?: number } = {}) {
   audio.playbackRate = pitch;
   audio.preservesPitch = false;
   void audio.play().catch(() => {});
-  expectSound(YEAAAP_MS / pitch);
+  const ms = Number.isFinite(yeaaapAudio.duration) ? yeaaapAudio.duration * 1000 : YEAAAP_FALLBACK_MS;
+  expectSound(ms / pitch);
 }
 
 // Chrome caches a non-CORS copy that playClip's fetch() then fails on, and Nick's egg plays this same file.
