@@ -845,6 +845,16 @@ export interface SettingsDocumentDataShoutsItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	lines: prismic.RichTextField;
+	
+	/**
+	 * Cut-out (slop mode version, transparent PNG) field in *Settings → Shouts (cut-outs that pop up with a speech bubble)*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.shouts[].image_slop
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image_slop: prismic.ImageField<never>;
 }
 
 /**
@@ -890,6 +900,17 @@ export interface SettingsDocumentDataLanguagesItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	phrase: prismic.KeyTextField;
+	
+	/**
+	 * Turns on slop mode field in *Settings → Languages*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: false
+	 * - **API ID Path**: settings.languages[].slop_mode
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	slop_mode: prismic.BooleanField;
 }
 
 /**

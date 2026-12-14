@@ -332,6 +332,12 @@ function flash(ms: number) {
   window.setTimeout(() => el.remove(), flickers * FLASH_MS);
 }
 
+export function setSlop(on: boolean) {
+  if (document.documentElement.classList.contains("slop") === on) return;
+  document.documentElement.classList.toggle("slop", on);
+  if (on) findEgg("slop");
+}
+
 export function toggleSlop() {
   const on = document.documentElement.classList.toggle("slop");
   sayEgg("slop", on ? 0 : 1);

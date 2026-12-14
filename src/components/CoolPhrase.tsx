@@ -7,6 +7,7 @@ export type CoolLanguage = {
   label: string;
   name: string;
   phrase: string;
+  slop: boolean;
 };
 
 type CoolState = { languages: CoolLanguage[]; selected: string };
@@ -17,6 +18,7 @@ const FALLBACK: CoolLanguage = {
   label: "ES",
   name: "Spanish",
   phrase: "fresco y bueno",
+  slop: false,
 };
 const SERVER_STATE: CoolState = {
   languages: [FALLBACK],

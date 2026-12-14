@@ -3,12 +3,16 @@
 import { useEffect } from "react";
 import { changeCoolLanguage, registerCoolLanguages, useCool, type CoolLanguage } from "../CoolPhrase";
 import { withCool } from "../CoolAndGood";
+import { setSlop } from "./ChaosLayer";
 import { toast } from "./eggs";
 
 export function LanguageSwitcher({ languages, signOff }: { languages: CoolLanguage[]; signOff: string }) {
   const { languages: registered, language } = useCool();
 
   useEffect(() => registerCoolLanguages(languages), [languages]);
+  useEffect(() => {
+    if (language.slop) setSlop(true);
+  }, [language.slop]);
 
   return (
     <div className="language-controls">
@@ -25,6 +29,7 @@ export function LanguageSwitcher({ languages, signOff }: { languages: CoolLangua
           onChange={(event) => {
             const next = registered.find((l) => l.code === event.target.value);
             if (!next) return;
+            if (language.slop && !next.slop) setSlop(false);
             changeCoolLanguage(next.code);
             toast(`Website translated into ${next.name}.`);
           }}

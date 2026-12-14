@@ -1869,11 +1869,6 @@ html.slop body {
   font-family: var(--font-comic) !important;
 }
 
-html.slop img:not([data-slop-src]) {
-  filter: hue-rotate(140deg) saturate(4) blur(0.5px);
-  border-radius: 40% 60% 30% 70% / 60% 30% 70% 40% !important;
-}
-
 .slop-typing::after {
   content: "▍";
   margin-left: 2px;

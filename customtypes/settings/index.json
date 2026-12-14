@@ -91,6 +91,12 @@
                 "multi": "paragraph"
               },
               "type": "StructuredText"
+            },
+            "image_slop": {
+              "config": {
+                "label": "Cut-out (slop mode version, transparent PNG)"
+              },
+              "type": "Image"
             }
           },
           "label": "Shouts (cut-outs that pop up with a speech bubble)"
@@ -135,6 +141,13 @@
                 "label": "Cool and good phrase"
               },
               "type": "Text"
+            },
+            "slop_mode": {
+              "config": {
+                "default_value": false,
+                "label": "Turns on slop mode"
+              },
+              "type": "Boolean"
             }
           },
           "label": "Languages"

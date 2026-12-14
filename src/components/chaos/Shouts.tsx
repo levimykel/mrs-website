@@ -1,12 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { ImageField } from "@prismicio/client";
+import { isFilled, type ImageField } from "@prismicio/client";
 import { PrismicNextImage } from "@prismicio/next";
 import { SHOUT_EVENT } from "./ChaosLayer";
 import { withCool } from "../CoolAndGood";
 
-export type Shout = { name: string; text: string; image: ImageField; headX: number; headY: number };
+export type Shout = {
+  name: string;
+  text: string;
+  image: ImageField;
+  slopImage?: ImageField;
+  headX: number;
+  headY: number;
+};
 
 type Showing = Shout & { id: number; side: "left" | "right" };
 
@@ -34,8 +41,10 @@ export function Shouts({ shouts }: { shouts: Shout[] }) {
       const photo = pickOne([...new Set(theirs.map((s) => s.image.url))]);
       const picked = pickOne(theirs.filter((s) => s.image.url === photo));
       if (!picked) return;
+      const slop = document.documentElement.classList.contains("slop") && isFilled.image(picked.slopImage);
+      const image = slop && picked.slopImage ? picked.slopImage : picked.image;
       window.clearTimeout(hideTimer);
-      setShowing({ ...picked, id: nextId.current++, side: Math.random() > 0.5 ? "left" : "right" });
+      setShowing({ ...picked, image, id: nextId.current++, side: Math.random() > 0.5 ? "left" : "right" });
       hideTimer = window.setTimeout(() => setShowing(null), SHOUT_MS);
     };
 

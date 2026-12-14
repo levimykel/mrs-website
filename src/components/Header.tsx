@@ -42,7 +42,7 @@ export function Header({ settings }: { settings: SettingsDocument | null }) {
         <LanguageSwitcher
           signOff={settings?.data.sign_off ?? ""}
           languages={
-            settings?.data.languages?.flatMap(({ code, label, name, phrase }) =>
+            settings?.data.languages?.flatMap(({ code, label, name, phrase, slop_mode }) =>
               code && phrase
                 ? [
                     {
@@ -50,6 +50,7 @@ export function Header({ settings }: { settings: SettingsDocument | null }) {
                       phrase,
                       label: label || code.toUpperCase(),
                       name: name || code,
+                      slop: slop_mode,
                     },
                   ]
                 : [],
