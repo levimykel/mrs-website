@@ -202,13 +202,15 @@ function regeneratePage() {
   const images = Array.from(document.querySelectorAll<HTMLImageElement>("main img")).filter(
     (img) => img.complete && img.naturalWidth > 0 && img.width > 40,
   );
-  const sources = images.map((img) => ({ src: img.currentSrc || img.src, srcset: img.srcset }));
-  shuffled(sources).forEach((source, i) => {
-    const img = images[i];
-    if (!swappedImages.has(img)) swappedImages.set(img, { src: img.src, srcset: img.srcset });
-    img.srcset = source.srcset;
-    img.src = source.src;
-  });
+  for (const group of [images.filter((img) => img.dataset.slopSrc), images.filter((img) => !img.dataset.slopSrc)]) {
+    const sources = group.map((img) => ({ src: img.currentSrc || img.src, srcset: img.srcset }));
+    shuffled(sources).forEach((source, i) => {
+      const img = group[i];
+      if (!swappedImages.has(img)) swappedImages.set(img, { src: img.src, srcset: img.srcset });
+      img.srcset = source.srcset;
+      img.src = source.src;
+    });
+  }
 }
 
 function unregeneratePage() {
