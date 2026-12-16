@@ -269,6 +269,8 @@ function crowdSurf() {
   return ride;
 }
 
+const COLLAPSE_DELAY_MS = 3000;
+
 export function gravityFails() {
   const root = document.documentElement;
   if (root.classList.contains("moshing")) return;
@@ -300,24 +302,27 @@ export function gravityFails() {
       ],
       {
         duration: 900 + Math.random() * 900,
+        delay: COLLAPSE_DELAY_MS,
         easing: "cubic-bezier(.5,0,.9,.6)",
         fill: "forwards",
       },
     );
   });
 
-  void clipMs(sound, 6200).then((ms) =>
-    window.setTimeout(() => {
-      for (const animation of animations) {
-        animation.playbackRate = 2;
-        animation.reverse();
-      }
+  void clipMs(sound, 6200)
+    .then((ms) => Math.max(ms, COLLAPSE_DELAY_MS + 3000))
+    .then((ms) =>
       window.setTimeout(() => {
-        for (const animation of animations) animation.cancel();
-        root.classList.remove("moshing");
-      }, 1200);
-    }, ms - 1200),
-  );
+        for (const animation of animations) {
+          animation.playbackRate = 2;
+          animation.reverse();
+        }
+        window.setTimeout(() => {
+          for (const animation of animations) animation.cancel();
+          root.classList.remove("moshing");
+        }, 1200);
+      }, ms - 1200),
+    );
 }
 
 const FLASH_MS = 1400;
